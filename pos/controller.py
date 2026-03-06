@@ -1,4 +1,5 @@
 # controller.py
+import product
 class Controller:
 
 	def __init__(self):
@@ -9,7 +10,7 @@ class Controller:
 
 	def login(self, user, pwd):
 		if self.logged_in:
-			//add possible string to print
+			#add possible string to print
 			return
 
 		if user == self.username and pwd == self.password:
@@ -25,3 +26,5 @@ class Controller:
 			self.logged_in = False
 			print("Logout successful")
 
+	def create_product(self, id, name, price):
+		self.product = product.Product(id, name, price)

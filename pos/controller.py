@@ -1,1 +1,27 @@
 # controller.py
+class Controller:
+
+	def __init__(self):
+		self.username = "user"
+		self.password = "pos2026"
+
+		self.logged_in = False
+
+	def login(self, user, pwd):
+		if self.logged_in:
+			//add possible string to print
+			return
+
+		if user == self.username and pwd == self.password:
+			self.logged_in = True
+			print("Successful Login")
+		else:
+			print("Incorrect username or password")
+
+	def logout(self):
+		if not self.logged_in:
+			print("not logged in")
+		else:
+			self.logged_in = False
+			print("Logout successful")
+

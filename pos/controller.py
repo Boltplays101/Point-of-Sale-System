@@ -32,7 +32,10 @@ class Controller:
 		if not self.logged_in:
 			print("Not logged in")
 			return None
-
+		for p in self.products:
+			if p.id == id:
+				print("Cannot have two products with the same id")
+				return None
 
 		new_product = product.Product(id, name, price)
 		self.products.append(new_product)

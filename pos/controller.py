@@ -28,27 +28,39 @@ class Controller:
 			self.logged_in = False
 			print("Logout successful")
 
-	def create_product(self, id, name, price):
+	def check_login(self):
 		if not self.logged_in:
-			print("Not logged in")
 			return None
+		return True
+	
+	def id_exists(self, id):
 		for p in self.products:
 			if p.id == id:
-				print("Cannot have two products with the same id")
-				return None
-
-		new_product = product.Product(id, name, price)
-		self.products.append(new_product)
-		return new_product
+				return True
+		return False
 	
 	def search_product(self, id):
 		for p in self.products:
 			if p.id == id:
 				return p
 		return None
+
+	def create_product(self, id, name, price):
+		if not self.check_login():
+			return None
+		
+		
+		if self.id_exists(id):
+			print("Cannot have two products with the same id")
+			return None
+
+		new_product = product.Product(id, name, price)
+		self.products.append(new_product)
+		return new_product
+	
 	
 	def retrieve_products(self, name):
-		if not self.logged_in:
+		if not self.check_login():
 			return None
 		
 		retrieved_products = []
@@ -58,3 +70,23 @@ class Controller:
 			
 		return retrieved_products
 	
+	def update_product(self, search_id, new_id = None, new_name = None, new_price = None):
+		if not self.check_login():
+			return None
+		
+		product = self.search_product(search_id)
+		if product is None:
+			return None
+		
+		if new_id is not None and new_id != product.id:
+			if self.id_exists(new_id):
+				return None
+		
+		if new_id is not None:
+			product.id = new_id
+		if new_name is not None:
+			product.name = new_name
+		if new_price is not None:
+			product.price = new_price
+
+		return product

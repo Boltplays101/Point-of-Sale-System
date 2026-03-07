@@ -8,6 +8,8 @@ class Controller:
 
 		self.logged_in = False
 
+		self.products = []
+
 	def login(self, user, pwd):
 		if self.logged_in:
 			#add possible string to print
@@ -27,4 +29,11 @@ class Controller:
 			print("Logout successful")
 
 	def create_product(self, id, name, price):
-		self.product = product.Product(id, name, price)
+		if not self.logged_in:
+			print("Not logged in")
+			return None
+
+
+		new_product = product.Product(id, name, price)
+		self.products.append(new_product)
+		return new_product

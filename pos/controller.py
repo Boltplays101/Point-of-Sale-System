@@ -47,3 +47,14 @@ class Controller:
 				return p
 		return None
 	
+	def retrieve_products(self, name):
+		if not self.logged_in:
+			return None
+		
+		retrieved_products = []
+		for p in self.products:
+			if p.name == name:
+				self.retrieve_products.append(p)
+			
+		return retrieved_products
+	

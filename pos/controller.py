@@ -101,3 +101,11 @@ class Controller:
 		
 		self.products.remove(product)
 		return product
+	
+	def list_products(self):
+		if not self.check_login():
+			return None
+		
+		return self.products
+	
+	

@@ -90,3 +90,14 @@ class Controller:
 			product.price = new_price
 
 		return product
+	
+	def	delete_product(self, id):
+		if not self.check_login():
+			return None
+		
+		product = self.search_product(id)
+		if product is None:
+			return None
+		
+		self.products.remove(product)
+		return product

@@ -37,3 +37,10 @@ class Controller:
 		new_product = product.Product(id, name, price)
 		self.products.append(new_product)
 		return new_product
+	
+	def search_product(self, id):
+		for p in self.products:
+			if p.id == id:
+				return p
+		return None
+	

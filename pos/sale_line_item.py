@@ -1,1 +1,22 @@
 # sale_line_item.py
+class SaleLineItem:
+    def __init__(self, code:int, quantity:float, price:float, upc:str):
+        """_summary_
+        
+        Args:
+            code (int): An auto-incrementing counter based on the current _sale_.
+            quantity (float): The amount of items to be sold.
+            price (float): The price per unit. Multipy by _quantity_ to get total cost.
+            upc (str): The _product_'s UPC code.
+        """
+        self.code = code
+        self.quantity = quantity
+        self.price = price
+        self.upc = upc
+        return
+    def __eq__(self, other):
+        return self.code == other.code
+    def __repr__(self):
+        return f'SaleLineItem({self.code},{self.quantity},{self.price},{self.upc})'
+    def __str__(self):
+        return f'{self.quantity} units of {self.upc} at ${self.price:.2f} each.'

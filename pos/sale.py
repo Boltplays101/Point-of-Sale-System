@@ -24,7 +24,7 @@ class Sale:
         self.sale_receipt = sale_receipt
         return
     def __eq__(self, other):
-        return self.id == other.id # and self.date == other.date and self.total == other.total and self.gst == other.gst and self.pst == other.pst and self.customer_total == other.customer_total and self.sale_receipt == other.sale_receipt
+        return self.id == other.id # and self.date == other.date and self.total == other.total and self.gst == other.gst and self.pst == other.pst and self.customer_total == other.customer_total and self.sale_receipt == other.sale_receipt # Since the ID is always unique, there should never be a point where we would need to compare anything else.
     def __repr__(self):
         return f'Sale({self.id}, {self.date}, {self.total}, {self.gst}, {self.pst}, {self.customer_total}, {self.sale_receipt})'
     def __str__(self):

@@ -1,7 +1,9 @@
 # pos
 
 # Things I shoved up my as—
-1. 
+1. PENCILS
+2. FLAGPOLE
+3. HAMSTER WHEEL
 
 
 ## Getting started

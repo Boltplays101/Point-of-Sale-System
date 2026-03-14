@@ -6,6 +6,8 @@
 3. HAMSTER WHEEL
 4. WATER BOTTLE
 5. MICROPHONE
+6. HAMSTER
+7. THIS LIST
 
 
 ## Getting started

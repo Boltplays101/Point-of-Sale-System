@@ -24,10 +24,11 @@ class Controller:
 
 	def logout(self):
 		if not self.logged_in:
-			print("not logged in")
+			return False
 		else:
 			self.logged_in = False
 			print("Logout successful")
+			return True
 
 	def check_login(self):
 		if not self.logged_in:
@@ -60,16 +61,11 @@ class Controller:
 		return new_product
 	
 	
-	def retrieve_products(self, name):
+	def retrieve_products(self, keyword):
 		if not self.check_login():
 			return None
-		
-		retrieved_products = []
-		for p in self.products:
-			if p.name == name:
-				self.retrieve_products.append(p)
-			
-		return retrieved_products
+
+		return [p for p in self.products if keyword in p.name]
 	
 	def update_product(self, search_id, new_id = None, new_name = None, new_price = None):
 		if not self.check_login():

@@ -7,4 +7,4 @@ class Product:
         self.price = price
     
     def __eq__(self, other):
-        return self.id == other.id and self.name == other.name and self.price and other.price
+        return self.id == other.id and self.name == other.name and self.price == other.price

@@ -1,6 +1,6 @@
 # sale.py
 from datetime import *
-from sale_line_item import *
+from pos.sale_line_item import *
 
 class Sale:
     def __init__(self, id:int, date:datetime, total:float, gst:float, pst:float, customer_total:float, sale_receipt:str):

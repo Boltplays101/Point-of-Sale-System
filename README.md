@@ -1,15 +1,5 @@
 # pos
 
-# Things I shoved up my arse:
-1. PENCILS
-2. FLAGPOLE
-3. HAMSTER WHEEL
-4. WATER BOTTLE
-5. MICROPHONE
-6. HAMSTER
-7. THIS LIST
-
-
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.

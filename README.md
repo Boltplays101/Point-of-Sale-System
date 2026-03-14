@@ -1,9 +1,11 @@
 # pos
 
-# Things I shoved up my as—
+# Things I shoved up my arse:
 1. PENCILS
 2. FLAGPOLE
 3. HAMSTER WHEEL
+4. WATER BOTTLE
+5. MICROPHONE
 
 
 ## Getting started

@@ -10,6 +10,8 @@ class Controller:
 
 		self.products = []
 
+	#Login Functions
+
 	def login(self, user, pwd):
 		if self.logged_in:
 			return False
@@ -30,6 +32,8 @@ class Controller:
 			print("Logout successful")
 			return True
 
+	#Helper functions
+
 	def check_login(self):
 		if not self.logged_in:
 			return None
@@ -40,6 +44,8 @@ class Controller:
 			if p.id == id:
 				return True
 		return False
+	
+	#Product Functions
 	
 	def search_product(self, id):
 		for p in self.products:
@@ -105,4 +111,7 @@ class Controller:
 		
 		return self.products
 	
+	#Sale Functions
+	
+	def add_sale()
 	

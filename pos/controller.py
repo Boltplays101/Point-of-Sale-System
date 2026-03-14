@@ -1,5 +1,5 @@
 # controller.py
-import product
+from pos.product import Product
 class Controller:
 
 	def __init__(self):
@@ -12,14 +12,15 @@ class Controller:
 
 	def login(self, user, pwd):
 		if self.logged_in:
-			#add possible string to print
-			return
+			return False
 
 		if user == self.username and pwd == self.password:
 			self.logged_in = True
 			print("Successful Login")
+			return True
 		else:
 			print("Incorrect username or password")
+			return False
 
 	def logout(self):
 		if not self.logged_in:
@@ -54,7 +55,7 @@ class Controller:
 			print("Cannot have two products with the same id")
 			return None
 
-		new_product = product.Product(id, name, price)
+		new_product = Product(id, name, price)
 		self.products.append(new_product)
 		return new_product
 	

@@ -9,6 +9,7 @@ class Controller:
 		self.logged_in = False
 
 		self.products = []
+		self.sales = []
 
 	#Login Functions
 
@@ -113,5 +114,15 @@ class Controller:
 	
 	#Sale Functions
 	
-	def add_sale()
+	def add_sale(self, sale):
+		self.sales.append(sale)
+		
+	def search_sale(self, index):
+		if not self.check_login():
+			return None
+		if index >= len(self.sales):
+			return None
+		return self.sales[index]
+	
+	
 	

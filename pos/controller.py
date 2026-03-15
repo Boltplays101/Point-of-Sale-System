@@ -161,6 +161,12 @@ class Controller:
 			return None
 
 		return self.current_sale.add_item(amount, product)
+	
+	def finish_current_sale(self):
+		finished_sale = self.current_sale
+		self.current_sale = None
+		return finished_sale
+	
 
 
 		

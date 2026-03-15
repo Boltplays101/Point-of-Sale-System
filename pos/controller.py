@@ -159,14 +159,10 @@ class Controller:
 		product = self.search_product(code)
 		if product is None:
 			return None
-		
-		line_code = len(self.current_sale_items) + 1
 
-		new_item = SaleLineItem(line_code, amount, product.price, product.id)
-		
-		return new_item
+		return self.current_sale.add_item(amount, product)
 
-	def 
+
 		
 	
 

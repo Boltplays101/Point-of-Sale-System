@@ -234,16 +234,14 @@ class Controller:
 			return None
 		if self.get_current_sale().get_number_sale_line_items() == 0:
 			return None
-		if index < 1 or index > len(self.current_sale.sale_items):
-			return None
 		item = self.sale_line_items[index - 1]
-		product = self.search_product(item.product_id)
+		product = self.search_product(item.upc)
 		if product is None:
 			return None
 		name = product.name
-		qty = f"{item.amount:.2f}"
+		qty = f"{item.quantity:.2f}"
 		unit = f"{item.price:.2f}"
-		subtotal = f"{item.amount * item.price:.2f}"
+		subtotal = f"{item.quantity * item.price:.2f}"
 		line = f"{name:<30} - {qty:>6} x {unit:>6} - {subtotal:>6}\n"
 		return line
 

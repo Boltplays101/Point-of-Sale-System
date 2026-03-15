@@ -74,6 +74,7 @@ class Sale:
         return len(self.sale_items)
     
     def get_sale_receipt(self):
+        self.date = datetime.now()
         lines_print = []
         lines_print.append("MARKET AT VICTORIA - SALES RECEIPT")
         lines_print.append("")

@@ -30,10 +30,8 @@ class Controller:
 
 		if user == self.username and pwd == self.password:
 			self.logged_in = True
-			print("Successful Login")
 			return True
 		else:
-			print("Incorrect username or password")
 			return False
 
 	def logout(self):
@@ -41,7 +39,6 @@ class Controller:
 			return False
 		else:
 			self.logged_in = False
-			print("Logout successful")
 			return True
 
 	#Helper functions
@@ -71,7 +68,6 @@ class Controller:
 		
 		
 		if self.id_exists(id):
-			print("Cannot have two products with the same id")
 			return None
 
 		new_product = Product(id, name, price)
@@ -145,8 +141,7 @@ class Controller:
 			return None
 		if self.current_sale is not None:
 			return False
-		self.cur_sale_id = self.cur_sale_id + 1
-		self.current_sale = Sale(self.cur_sale_id, datetime.now(), 0.00, 0.00, 0.00, 0.00)
+		self.current_sale = Sale(None, None, 0.00, 0.00, 0.00, 0.00)
 		return True
 
 	def cancel_current_sale(self):
@@ -184,6 +179,8 @@ class Controller:
 		
 		finished_sale = self.current_sale
 		self.current_sale = None
+		self.cur_sale_id = self.cur_sale_id + 1
+		finished_sale.id = self.cur_sale_id
 
 		finished_sale.controller = self
 

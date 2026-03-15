@@ -13,7 +13,8 @@ class Controller:
 		self.products = []
 		self.sales = []
 
-		current_sale = None
+		self.current_sale = None
+		self.current_sale_items = []
 
 	#Login Functions
 
@@ -139,6 +140,7 @@ class Controller:
 		if self.current_sale is not None:
 			return False
 		self.current_sale = Sale(None, None, 0.00, 0.00, 0.00, 0.00)
+		self.curent_sale_items = []
 
 	def cancel_current_sale(self):
 		if not self.check_login():
@@ -147,12 +149,22 @@ class Controller:
 			return False
 		self.current_sale = None
 
-
-	def add_new_sale_line_item(self):
+	def add_new_sale_line_item(self, amount, code):
 		if not self.check_login():
 			return None
 		if self.current_sale is None:
 			return None
+		
+		product = self.search_product(code)
+		if product is None:
+			return None
+		
+		line_code = len(self.current_sale_items) + 1
+
+		new_item = SaleLineItem(line_code, amount, product.price, product.id)
+		self.current_sale_items.append(new_item)
+		return new_item
+
 		
 	
 

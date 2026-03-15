@@ -180,7 +180,39 @@ class Controller:
 		self.current_sale = None
 		return finished_sale
 	
+	def print_sale_receipt(self,sale):
+		lines_print = []
+		lines_print.append("MARKET AT VICTORIA - SALES RECEIPT\n")
+		lines_print.append("Sale # {sale.id}\n")
+		lines_print.append("-----------------------------------------------------------\n")
+		lines_print.append("ITEM NAME                      -    QTY x   UNIT - SUBTOTAL\n")
+		for item in sale.sale_items:
+			product = self.search_product(item.upc)
+			name = product.name
+			qty = f"{item.amount:.2f}"
+			unit = f"{item.price:.2f}"
+			subtotal = f"{item.amount * item.price:.2f}"
 
+			line = f"{name:<30} - {qty:>6} x {unit:>6} - {subtotal:>6}"
+			lines_print.append(line)
+		
+		lines_print.append("-----------------------------------------------------------\n")
+		net = f"{sale.total:.2f}"
+		gst = f"{sale.gst:.2f}"
+		pst = f"{sale.pst:.2f}"
+		total = f"{sale.customer_total:.2f}"
+
+		lines_print.append(f"NET SALE                                         - {net:>6}")
+		lines_print.append(f"GST (5%)                                         - {gst:>6}")
+		lines_print.append(f"PST (7%)                                         - {pst:>6}")
+		lines_print.append("-----------------------------------------------------------\n")
+		lines_print.append(f"TOTAL SALE                                       - {total:>6}")
+
+		receipt_text = "\n".join(lines)
+		print(receipt_text)
+		return receipt_text
+			
+		# lines_print.append("\n")
 
 		
 	

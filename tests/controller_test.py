@@ -565,6 +565,9 @@ TOTAL SALE                                       -  42.40
 		self.controller.add_new_sale_line_item(2, "037466022680")
 		self.controller.add_new_sale_line_item(1, "629070500083")
 		self.controller.add_new_sale_line_item(1.5, "000000003294")
+		#added to test
+		self.maxDiff = None
+		#------
 		actual_sale = self.controller.finish_current_sale() # print sale receipt is done inside finish current sale
 		actual_receipt = actual_sale.get_sale_receipt()
 		self.assertIsNotNone(actual_receipt)

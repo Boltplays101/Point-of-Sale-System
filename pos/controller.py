@@ -15,6 +15,7 @@ class Controller:
 		self.sales = []
 
 		self.current_sale = None
+		self.last_finished_sale = None
 		self.cur_sale_id = 0
 
 	#Login Functions
@@ -182,17 +183,22 @@ class Controller:
 
 		finished_sale.controller = self
 
-		self.print_sale_receipt(finished_sale)
+		self.last_finished_sale = finished_sale
+
+		self.print_sale_receipt()
 		return finished_sale
 	
-	def print_sale_receipt(self,sale):
+	def print_sale_receipt(self):
 		if not self.check_login():
 			return None
 		if self.current_sale is None:
 			return None
 		if self.get_current_sale().get_number_sale_line_items() == 0:
 			return None
-		print(sale.get_sale_receipt())
+		if self.last_finished_sale is None:
+			return None
+
+		print(self.last_finished_sale.get_sale_receipt())
 
 		
 			

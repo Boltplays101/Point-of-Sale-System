@@ -136,9 +136,16 @@ class Controller:
 	def initiate_sale(self):
 		if not self.check_login():
 			return None
-		if current_sale is not None:
+		if self.current_sale is not None:
 			return False
-		current_sale = Sale(None, None, 0.00, 0.00, 0.00, 0.00)
+		self.current_sale = Sale(None, None, 0.00, 0.00, 0.00, 0.00)
+
+	def cancel_current_sale(self):
+		if not self.check_login():
+			return None
+		if self.current_sale is None:
+			return False
+		self.current_sale = None
 
 	
 	

@@ -124,9 +124,9 @@ class Controller:
 	def search_sale(self, index):
 		if not self.check_login():
 			return None
-		if index >= len(self.sales):
+		if index-1 >= len(self.sales):
 			return None
-		return self.sales[index]
+		return self.sales[index-1]
 	
 	def list_sales(self):
 		if not self.check_login():

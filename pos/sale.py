@@ -23,12 +23,19 @@ class Sale:
         self.customer_total = customer_total
         self.sale_items = sale_items if sale_items is not None else []
         return
+    
     def __eq__(self, other):
-        return self.id == other.id # and self.date == other.date and self.total == other.total and self.gst == other.gst and self.pst == other.pst and self.customer_total == other.customer_total # Since the ID is always unique, there should never be a point where we would need to compare anything else.
+        return isinstance(other, Sale) and self.id == other.id
+    
     def __repr__(self):
-        return f'Sale({self.id}, {self.date}, {self.total}, {self.gst}, {self.pst}, {self.customer_total})'
+        return (
+            f"Sale(id={self.id}, date={self.date}, total={self.total}, "
+            f"gst={self.gst}, pst={self.pst}, customer_total={self.customer_total}, "
+            f"items={len(self.sale_items)})"
+        )
+
     def __str__(self):
-        return f'Sold on {self.date} for ${self.customer_total:.2f}'
+        return f"Sold on {self.date} for ${self.customer_total:.2f}"
     
     def add_item(self, amount, product):
         line_code = len(self.sale_items) + 1

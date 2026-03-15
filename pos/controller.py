@@ -147,7 +147,13 @@ class Controller:
 			return False
 		self.current_sale = None
 
-	
+
+	def add_new_sale_line_item(self):
+		if not self.check_login():
+			return None
+		if self.current_sale is None:
+			return None
+		
 	
 
 	

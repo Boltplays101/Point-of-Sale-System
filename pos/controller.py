@@ -3,6 +3,7 @@ from pos.product import Product
 from pos.sale_line_item import SaleLineItem
 from pos.sale import Sale
 from datetime import *
+from pos.sale_line_item import SaleLineItem
 class Controller:
 
 	def __init__(self):
@@ -13,10 +14,13 @@ class Controller:
 
 		self.products = []
 		self.sales = []
+		self.sale_line_items = []
 
 		self.current_sale = None
 		self.last_finished_sale = None
 		self.cur_sale_id = 0
+
+		self.cur_item_id = 0
 
 	#Login Functions
 
@@ -200,6 +204,15 @@ class Controller:
 
 		print(self.last_finished_sale.get_sale_receipt())
 
+	def create_sale_line_item(self, qty, price, id):
+		if not self.check_login():
+			return None
+		if self.current_sale is None:
+			return None
+		self.cur_item_id = self.cur_sale_id + 1
+		item = SaleLineItem(self.cur_item_id, qty, price, id)
+		self.sale_line_items.append(item)
+		return item
 		
 			
 		

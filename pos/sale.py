@@ -42,3 +42,6 @@ class Sale:
         self.gst = self.total * 0.05
         self.pst = self.total * 0.07
         self.customer_total = self.total + self.gst + self.pst
+
+    def get_number_of_sale_line_items(self):
+        return len(self.sale_items)

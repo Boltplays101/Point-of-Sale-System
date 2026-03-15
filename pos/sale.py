@@ -45,10 +45,10 @@ class Sale:
         return new_item
     
     def recalculate_totals(self):
-        self.total = sum(item.amount * item.price for item in self.sale_items)
+        self.total = sum(item.quantity * item.price for item in self.sale_items)
         self.gst = self.total * 0.05
         self.pst = self.total * 0.07
         self.customer_total = self.total + self.gst + self.pst
 
-    def get_number_of_sale_line_items(self):
+    def get_number_sale_line_items(self):
         return len(self.sale_items)

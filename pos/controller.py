@@ -1,5 +1,7 @@
 # controller.py
 from pos.product import Product
+from pos.sale_line_item import SaleLineItem
+from pos.sale import Sale
 class Controller:
 
 	def __init__(self):
@@ -10,6 +12,8 @@ class Controller:
 
 		self.products = []
 		self.sales = []
+
+		current_sale = None
 
 	#Login Functions
 
@@ -124,5 +128,19 @@ class Controller:
 			return None
 		return self.sales[index]
 	
+	def list_sales(self):
+		if not self.check_login():
+			return None
+		return self.sales
 	
+	def initiate_sale(self):
+		if not self.check_login():
+			return None
+		if current_sale is not None:
+			return False
+		current_sale = Sale(None, None, 0.00, 0.00, 0.00, 0.00)
+
+	
+	
+
 	

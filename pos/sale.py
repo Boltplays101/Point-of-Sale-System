@@ -39,6 +39,15 @@ class Sale:
     def __str__(self):
         return f"Sold on {self.date} for ${self.customer_total:.2f}"
     
+    """
+    Recieves:
+        the quantity of the product | int
+        the product itself | Product
+    Function:
+        Adds a new sale_line_item to the current sale
+    Returns:
+        The newly added item
+    """
     def add_item(self, amount, product):
         line_code = len(self.sale_items) + 1
         new_item = SaleLineItem(line_code, amount, product.price, product.id)
@@ -46,12 +55,28 @@ class Sale:
         self.recalculate_totals()
         return new_item
     
+    """
+    Recieves:
+        The float that is bring truncated or rounded
+    Function:
+        Truncates or rounds the given float value
+    Returns:
+        The altered float
+    """
     def trunc2(self, x):
         return x.quantize(Decimal("0.00"), rounding=ROUND_DOWN)
     def round2(self, x: Decimal) -> Decimal:
         return x.quantize(Decimal("0.00"), rounding=ROUND_HALF_UP)
 
-
+    """
+    Recieves:
+        Nothing
+    Function:
+        Recalculates the values of the total, gst, pst, and customer_total as each sale_line_item
+        is added to the current sale
+    Returns:
+        Nothing
+    """
     def recalculate_totals(self):
         # Convert everything to Decimal early
         subtotals = []
@@ -69,10 +94,22 @@ class Sale:
 
         self.customer_total = self.total + self.gst + self.pst
 
-
+    """
+    Returns:
+        The number of sale_line_item's in the current sale
+    """
     def get_number_sale_line_items(self):
         return len(self.sale_items)
     
+    """
+    Recieves:
+        Nothing
+    Function:
+        Comprehensively goes through and gets all necessary variables for the receipt and puts
+        them all into string format
+    Returns:
+        Returns the printed receipt
+    """
     def get_sale_receipt(self):
         self.date = datetime.now()
         lines_print = []
@@ -108,4 +145,5 @@ class Sale:
         lines_print.append("")
 
         return "\n".join(lines_print)
+    
         

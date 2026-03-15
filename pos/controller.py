@@ -2,6 +2,7 @@
 from pos.product import Product
 from pos.sale_line_item import SaleLineItem
 from pos.sale import Sale
+from datetime import *
 class Controller:
 
 	def __init__(self):
@@ -14,6 +15,7 @@ class Controller:
 		self.sales = []
 
 		self.current_sale = None
+		self.cur_sale_id = 0
 
 	#Login Functions
 
@@ -138,7 +140,8 @@ class Controller:
 			return None
 		if self.current_sale is not None:
 			return False
-		self.current_sale = Sale(None, None, 0.00, 0.00, 0.00, 0.00)
+		self.cur_sale_id = self.cur_sale_id + 1
+		self.current_sale = Sale(self.cur_sale_id, datetime.now(), 0.00, 0.00, 0.00, 0.00)
 		return True
 
 	def cancel_current_sale(self):
@@ -150,6 +153,9 @@ class Controller:
 
 	def get_current_sale(self):
 		return self.current_sale
+	
+	def get_number_sales(self):
+		return self.cur_sale_id
 
 	def add_new_sale_line_item(self, amount, code):
 		if not self.check_login():
@@ -164,6 +170,12 @@ class Controller:
 		return self.current_sale.add_item(amount, product)
 	
 	def finish_current_sale(self):
+		if not self.check_login():
+			return None
+		if self.current_sale is None:
+			return None
+		if self.get_current_sale().get_number_sale_line_items() == 0:
+			return None
 		finished_sale = self.current_sale
 		self.current_sale = None
 		return finished_sale

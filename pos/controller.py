@@ -161,19 +161,19 @@ class Controller:
 	
 	def get_number_sales(self):
 		return self.cur_sale_id
-
-	def add_new_sale_line_item(self, amount, code):
+	
+	def print_sale_receipt(self):
 		if not self.check_login():
 			return None
 		if self.current_sale is None:
 			return None
-		
-		product = self.search_product(code)
-		if product is None:
+		if self.get_current_sale().get_number_sale_line_items() == 0:
+			return None
+		if self.last_finished_sale is None:
 			return None
 
-		return self.current_sale.add_item(amount, product)
-	
+		print(self.last_finished_sale.get_sale_receipt())
+
 	def finish_current_sale(self):
 		if not self.check_login():
 			return None
@@ -191,28 +191,64 @@ class Controller:
 
 		self.print_sale_receipt()
 		return finished_sale
-	
-	def print_sale_receipt(self):
+
+	# Sale Line Functions
+
+	def add_new_sale_line_item(self, amount, code):
 		if not self.check_login():
 			return None
 		if self.current_sale is None:
 			return None
-		if self.get_current_sale().get_number_sale_line_items() == 0:
+		
+		product = self.search_product(code)
+		if product is None:
 			return None
-		if self.last_finished_sale is None:
-			return None
-
-		print(self.last_finished_sale.get_sale_receipt())
+		self.cur_item_id = self.cur_item_id + 1
+		item = SaleLineItem(self.cur_item_id, amount, product.price, code)
+		self.sale_line_items.append(item)
+		return self.current_sale.add_item(amount, product)
 
 	def create_sale_line_item(self, qty, price, id):
 		if not self.check_login():
 			return None
 		if self.current_sale is None:
 			return None
-		self.cur_item_id = self.cur_sale_id + 1
+		self.cur_item_id = self.cur_item_id + 1
 		item = SaleLineItem(self.cur_item_id, qty, price, id)
 		self.sale_line_items.append(item)
 		return item
+	
+	def search_sale_line_item(self, index):
+		if not self.check_login():
+			return None
+		if self.current_sale is None:
+			return None
+		if index-1 >= len(self.sale_line_items):
+			return None
+		return self.sale_line_items[index-1]
+	
+	def print_sale_line_item(self, index):
+		if not self.check_login():
+			return None
+		if self.current_sale is None:
+			return None
+		if self.get_current_sale().get_number_sale_line_items() == 0:
+			return None
+		if index < 1 or index > len(self.current_sale.sale_items):
+			return None
+		item = self.sale_line_items[index - 1]
+		product = self.search_product(item.product_id)
+		if product is None:
+			return None
+		name = product.name
+		qty = f"{item.amount:.2f}"
+		unit = f"{item.price:.2f}"
+		subtotal = f"{item.amount * item.price:.2f}"
+		line = f"{name:<30} - {qty:>6} x {unit:>6} - {subtotal:>6}\n"
+		return line
+
+
+		
 		
 			
 		

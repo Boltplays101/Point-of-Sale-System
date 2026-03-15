@@ -52,3 +52,35 @@ class Sale:
 
     def get_number_sale_line_items(self):
         return len(self.sale_items)
+    
+    def get_sale_receipt(self):
+        lines_print = []
+        lines_print.append("MARKET AT VICTORIA - SALES RECEIPT\n")
+        lines_print.append("Sale # {sale.id}\n")
+        lines_print.append("-----------------------------------------------------------\n")
+        lines_print.append("ITEM NAME                      -    QTY x   UNIT - SUBTOTAL\n")
+        for item in self.sale_items:
+            product = self.controller.search_product(item.upc)
+            name = product.name if product else f"Product {item.product_id}"
+
+            qty = f"{item.amount:.2f}"
+            unit = f"{item.price:.2f}"
+            subtotal = f"{item.amount * item.price:.2f}"
+
+            line = f"{name:<30} - {qty:>6} x {unit:>6} - {subtotal:>6}"
+            lines_print.append(line)
+
+        lines_print.append("-----------------------------------------------------------\n")
+        net = f"{self.total:.2f}"
+        gst = f"{self.gst:.2f}"
+        pst = f"{self.pst:.2f}"
+        total = f"{self.customer_total:.2f}"
+
+        lines_print.append(f"NET SALE                                         - {net:>6}")
+        lines_print.append(f"GST (5%)                                         - {gst:>6}")
+        lines_print.append(f"PST (7%)                                         - {pst:>6}")
+        lines_print.append("-----------------------------------------------------------\n")
+        lines_print.append(f"TOTAL SALE                                       - {total:>6}")
+
+        return "\n".join(lines_print)
+        

@@ -541,6 +541,9 @@ TOTAL SALE                                       -  42.40
 		# cannot print sale receipt with no sale line items
 		self.assertIsNone(self.controller.print_sale_receipt(), "cannot print sale receipt without adding at least one sale line item")
 
+		#add
+		self.maxDiff = None
+
 		# finish first sale after adding one new line item
 		self.controller.add_new_sale_line_item(2, "037466022680")
 		actual_sale = self.controller.finish_current_sale() # print sale receipt is done inside finish current sale

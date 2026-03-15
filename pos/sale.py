@@ -2,6 +2,7 @@
 from datetime import *
 from pos.sale_line_item import *
 import math
+from decimal import Decimal, ROUND_DOWN, ROUND_HALF_UP
 
 class Sale:
     def __init__(self, id, date, total, gst, pst, customer_total, sale_items=None):
@@ -45,12 +46,29 @@ class Sale:
         self.recalculate_totals()
         return new_item
     
+    def trunc2(self, x):
+        return x.quantize(Decimal("0.00"), rounding=ROUND_DOWN)
+    def round2(self, x: Decimal) -> Decimal:
+        return x.quantize(Decimal("0.00"), rounding=ROUND_HALF_UP)
+
+
     def recalculate_totals(self):
-        self.total = sum(item.quantity * item.price for item in self.sale_items)
-        self.gst = self.total * 0.05
-        self.pst = self.total * 0.07
-        self.customer_total = math.floor((self.total + self.gst + self.pst)*100)/100
-        print(f"{self.total} + {self.gst} + {self.pst} = {self.customer_total}")
+        # Convert everything to Decimal early
+        subtotals = []
+        for item in self.sale_items:
+            qty = Decimal(str(item.quantity))
+            price = Decimal(str(item.price))
+            subtotal = self.trunc2(qty * price)
+            subtotals.append(subtotal)
+
+        self.total = sum(subtotals)
+
+        self.gst = self.round2(self.total * Decimal("0.05"))
+        self.pst = self.round2(self.total * Decimal("0.07"))
+
+
+        self.customer_total = self.total + self.gst + self.pst
+
 
     def get_number_sale_line_items(self):
         return len(self.sale_items)

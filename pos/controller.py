@@ -244,6 +244,21 @@ class Controller:
 		subtotal = f"{item.quantity * item.price:.2f}"
 		line = f"{name:<30} - {qty:>6} x {unit:>6} - {subtotal:>6}\n"
 		return line
+	
+	def print_sale_line_items(self):
+		if not self.check_login():
+			return None
+		if self.current_sale is None:
+			return None
+		if self.get_current_sale().get_number_sale_line_items() == 0:
+			return None
+		output = ""
+		for line_code in range(1, len(self.sale_line_items) + 1):
+			line = self.print_sale_line_item(line_code)
+			if line is not None:
+				output += line
+
+		return output
 
 
 		

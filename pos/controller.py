@@ -149,6 +149,9 @@ class Controller:
 			return False
 		self.current_sale = None
 
+	def get_current_sale(self):
+		return self.current_sale
+
 	def add_new_sale_line_item(self, amount, code):
 		if not self.check_login():
 			return None
@@ -165,6 +168,7 @@ class Controller:
 		self.current_sale_items.append(new_item)
 		return new_item
 
+	def 
 		
 	
 

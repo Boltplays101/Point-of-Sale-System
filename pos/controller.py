@@ -181,6 +181,12 @@ class Controller:
 		return finished_sale
 	
 	def print_sale_receipt(self,sale):
+		if not self.check_login():
+			return None
+		if self.current_sale is None:
+			return None
+		if self.get_current_sale().get_number_sale_line_items() == 0:
+			return None
 		lines_print = []
 		lines_print.append("MARKET AT VICTORIA - SALES RECEIPT\n")
 		lines_print.append("Sale # {sale.id}\n")

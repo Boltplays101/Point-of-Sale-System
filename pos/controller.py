@@ -1,9 +1,17 @@
 # controller.py
+import hashlib
 from pos.product import Product
 from pos.sale_line_item import SaleLineItem
 from pos.sale import Sale
 from datetime import *
 from pos.sale_line_item import SaleLineItem
+from pos.exception.invalid_login_exception import InvalidLoginException
+from pos.exception.duplicate_login_exception import DuplicateLoginException
+from pos.exception.invalid_logout_exception import InvalidLogoutException
+from pos.exception.illegal_access_exception import IllegalAccessException
+from pos.exception.illegal_operation_exception import IllegalOperationException
+from pos.exception.no_current_sale_exception import NoCurrentSaleException
+from pos.exception.invalid_product_exception import InvalidProductException
 class Controller:
 
 	"""
@@ -16,7 +24,11 @@ class Controller:
 	"""
 	def __init__(self):
 		self.username = "user"
-		self.password = "pos2026"
+		self.username2 = "ali"
+		self.username3 = "kala"
+
+		self.password = "123456"
+		self.password2 = "@G00dPassw0rd"
 
 		self.logged_in = False
 
@@ -29,6 +41,8 @@ class Controller:
 		self.cur_sale_id = 0
 
 		self.cur_item_id = 0
+
+		self.autosave = False
 
 	#Login Functions
 
@@ -45,13 +59,15 @@ class Controller:
 	"""
 	def login(self, user, pwd):
 		if self.logged_in:
-			return False
+			raise DuplicateLoginException
+
+		# password_hash = self.get_password_hash(pwd)
 
 		if user == self.username and pwd == self.password:
 			self.logged_in = True
 			return True
 		else:
-			return False
+			raise InvalidLoginException
 
 	"""
 	Receives:
@@ -65,7 +81,7 @@ class Controller:
 	"""
 	def logout(self):
 		if not self.logged_in:
-			return False
+			return InvalidLogoutException
 		else:
 			self.logged_in = False
 			return True
@@ -100,6 +116,14 @@ class Controller:
 			if p.id == id:
 				return True
 		return False
+	
+	""" New File Here """
+	def get_password_hash(self, password):
+		encoded_password = password.encode('utf-8')
+		hash_object = hashlib.sha256(encoded_password)
+		hex_dig = hash_object.hexdigest()
+		return hex_dig
+
 	
 	#Product Functions
 	

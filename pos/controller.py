@@ -63,7 +63,7 @@ class Controller:
 
 		# password_hash = self.get_password_hash(pwd)
 
-		if user == self.username and pwd == self.password:
+		if (user == self.username and pwd == self.password) or (user == self.username2 and pwd == self.password2):
 			self.logged_in = True
 			return True
 		else:
@@ -81,7 +81,7 @@ class Controller:
 	"""
 	def logout(self):
 		if not self.logged_in:
-			return InvalidLogoutException
+			raise InvalidLogoutException
 		else:
 			self.logged_in = False
 			return True

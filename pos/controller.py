@@ -5,6 +5,7 @@ from pos.product import Product
 from pos.sale_line_item import SaleLineItem
 from pos.sale import Sale
 from pos.sale_line_item import SaleLineItem
+from pos.dao.product_dao_json import ProductDAOJSON
 from pos.exception.invalid_login_exception import InvalidLoginException
 from pos.exception.duplicate_login_exception import DuplicateLoginException
 from pos.exception.invalid_logout_exception import InvalidLogoutException
@@ -12,6 +13,7 @@ from pos.exception.illegal_access_exception import IllegalAccessException
 from pos.exception.illegal_operation_exception import IllegalOperationException
 from pos.exception.no_current_sale_exception import NoCurrentSaleException
 from pos.exception.invalid_product_exception import InvalidProductException
+
 class Controller:
 
 	"""
@@ -23,34 +25,26 @@ class Controller:
 		Nothing
 	"""
 	def __init__(self):
+		# Login
 		self.username = "user"
 		self.username2 = "ali"
 		self.username3 = "kala"
-
 		self.password = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
 		self.password2 = "6394ffec21517605c1b426d43e6fa7eb0cff606ded9c2956821c2c36bfee2810"
-
 		self.logged_in = False
-
-		self.products = []
+		# Products
+		self.product_dao = ProductDAOJSON()
+		# Sales
 		self.sales = []
 		self.sale_line_items = []
-
 		self.current_sale = None
 		self.last_finished_sale = None
 		self.cur_sale_id = 0
-
 		self.cur_item_id = 0
-
+		# Meta Tags
 		self.autosave = False
 
 	#Login Functions
-	def get_password_hash(self, password):
-		'''Stole this from Lab 9.'''
-		encoded_password = password.encode('utf-8')
-		hash_object = hashlib.sha256(encoded_password)
-		hex_dig = hash_object.hexdigest()
-		return hex_dig
 
 	"""
 	Receives:
@@ -107,21 +101,6 @@ class Controller:
 			return None
 		return True
 	
-	"""
-	Receives:
-		id = unique id | string
-	Function:
-		Check if an id is already being used for a product
-	Returns:
-		True if its already being used
-		False if not in use
-	"""
-	def id_exists(self, id):
-		for p in self.products:
-			if p.id == id:
-				return True
-		return False
-	
 	""" New File Here """
 	def get_password_hash(self, password):
 		encoded_password = password.encode('utf-8')
@@ -129,124 +108,38 @@ class Controller:
 		hex_dig = hash_object.hexdigest()
 		return hex_dig
 
-	
 	#Product Functions
-	
-	"""
-	Receives:
-		id= unique id of a product | string
-	Function:
-		To search for the product with the unique id
-	Returns:
-		The product if it is found
-		None if no product is found with the id
-	"""
+ 
 	def search_product(self, id):
-		for p in self.products:
-			if p.id == id:
-				return p
-		raise IllegalAccessException
+		if not self.check_login(): raise IllegalAccessException
+		return self.product_dao.search_product(id)
 
-	"""
-	Receives:
-		id = unique id | string
-		name = name of product | string
-		price = price of product | float
-	Function:
-		To create a Product object with the inputted variables
-	Returns:
-		None if not logged in | id already exists
-		The new product if successfully created
-	"""
 	def create_product(self, id, name, price):
-		if not self.check_login():
-			raise IllegalAccessException
-		if self.id_exists(id):
-			raise IllegalOperationException
+		if not self.check_login(): raise IllegalAccessException
+		return self.product_dao.create_product(id, name, price)
 
-		new_product = Product(id, name, price)
-		self.products.append(new_product)
-		return new_product
-	
-	"""
-	Receives:
-		keyword = keyword used to search for a product | string
-	Function:
-		Retrieves a product based off of the key word
-	Returns:
-		None if not logged in
-		The product if the keyword is found in the name of a product
-	"""
 	def retrieve_products(self, keyword):
-		if not self.check_login():
-			raise IllegalAccessException
-
-		return [p for p in self.products if keyword in p.name]
+		if not self.check_login(): raise IllegalAccessException
+		return self.product_dao.retrieve_products(keyword)
 	
-	"""
-	Receives:
-		search_id = unique id that already exists | string
-		new_id = unique id | string
-		new_name = name of product | string
-		new_price = price of product | float
-	Function:
-		Updates an existing product with the new information provided
-	Returns:
-		None if not logged in | id already exists | product doesn't exist
-		Updated product if successfully updated
-	"""
 	def update_product(self, search_id, new_id = None, new_name = None, new_price = None):
-		if not self.check_login():
-			raise IllegalAccessException
+		'''I opted to not to refactor this just yet. I need more info. Do we need the default values?'''
+		if not self.check_login(): raise IllegalAccessException
 		product = self.search_product(search_id)
-		if product is None:
-			raise IllegalOperationException
-		if new_id is not None and new_id != product.id:
-			if self.id_exists(new_id):
-				raise IllegalOperationException
-
-		if new_id is not None:
-			product.id = new_id
-		if new_name is not None:
-			product.name = new_name
-		if new_price is not None:
-			product.price = new_price
-
+		if product is None: raise IllegalOperationException
+		if new_id is not None and new_id != product.id and self.id_exists(new_id): raise IllegalOperationException
+		if new_id is not None: product.id = new_id
+		if new_name is not None: product.name = new_name
+		if new_price is not None: product.price = new_price
 		return product
-	
-	"""
-	Receives:
-		id = unique id | string
-	Function:
-		Delete's an existing product
-	Returns:
-		None if not logged in | product doesn't exist
-		The deleted product
-	"""
+
 	def	delete_product(self, id):
-		if not self.check_login():
-			raise IllegalAccessException
-		product = self.search_product(id)
-		if product is None:
-			raise IllegalOperationException
+		if not self.check_login(): raise IllegalAccessException
+		return self.product_dao.delete_product(id)
 
-		self.products.remove(product)
-		return product
-	
-	"""
-	Receives:
-		Nothing	
-	Function:
-		Returns the list of products
-	Returns:
-		None if not logged in
-		The list of products
-	"""
 	def list_products(self):
-		if not self.check_login():
-			raise IllegalAccessException
-
-		return self.products
+		if not self.check_login(): raise IllegalAccessException
+		return self.product_dao.list_products()
 	
 	#Sale Functions
 	

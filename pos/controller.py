@@ -311,9 +311,9 @@ class Controller:
 	"""
 	def cancel_current_sale(self):
 		if not self.check_login():
-			return None
+			raise IllegalAccessException
 		if self.current_sale is None:
-			return None
+			raise NoCurrentSaleException
 		self.current_sale = None
 
 	"""

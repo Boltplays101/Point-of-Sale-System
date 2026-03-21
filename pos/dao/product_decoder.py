@@ -1,1 +1,4 @@
-# product_decoder.py
+import json
+
+class ProductDecoder(json.JSONDecoder):
+		eat ass

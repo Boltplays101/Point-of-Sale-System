@@ -1,9 +1,9 @@
 # controller.py
 import hashlib
+from datetime import *
 from pos.product import Product
 from pos.sale_line_item import SaleLineItem
 from pos.sale import Sale
-from datetime import *
 from pos.sale_line_item import SaleLineItem
 from pos.exception.invalid_login_exception import InvalidLoginException
 from pos.exception.duplicate_login_exception import DuplicateLoginException
@@ -27,8 +27,8 @@ class Controller:
 		self.username2 = "ali"
 		self.username3 = "kala"
 
-		self.password = "123456"
-		self.password2 = "@G00dPassw0rd"
+		self.password = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+		self.password2 = "6394ffec21517605c1b426d43e6fa7eb0cff606ded9c2956821c2c36bfee2810"
 
 		self.logged_in = False
 
@@ -45,6 +45,12 @@ class Controller:
 		self.autosave = False
 
 	#Login Functions
+	def get_password_hash(self, password):
+		'''Stole this from Lab 9.'''
+		encoded_password = password.encode('utf-8')
+		hash_object = hashlib.sha256(encoded_password)
+		hex_dig = hash_object.hexdigest()
+		return hex_dig
 
 	"""
 	Receives:
@@ -61,9 +67,8 @@ class Controller:
 		if self.logged_in:
 			raise DuplicateLoginException
 
-		# password_hash = self.get_password_hash(pwd)
-
-		if (user == self.username and pwd == self.password) or (user == self.username2 and pwd == self.password2):
+		password_hash = self.get_password_hash(pwd)
+		if (user == self.username and password_hash == self.password) or (user == self.username2 and password_hash == self.password2):
 			self.logged_in = True
 			return True
 		else:
@@ -424,10 +429,10 @@ class Controller:
 			raise IllegalAccessException
 		if self.current_sale is None:
 			raise NoCurrentSaleException
-
 		product = self.search_product(code)
 		if product is None:
-			return None
+			raise InvalidProductException
+
 		self.cur_item_id = self.cur_item_id + 1
 		item = SaleLineItem(self.cur_item_id, amount, product.price, code)
 		self.sale_line_items.append(item)
@@ -449,6 +454,7 @@ class Controller:
 			raise IllegalAccessException
 		if self.current_sale is None:
 			raise NoCurrentSaleException
+
 		self.cur_item_id = self.cur_item_id + 1
 		item = SaleLineItem(self.cur_item_id, qty, price, id)
 		self.sale_line_items.append(item)
@@ -468,6 +474,7 @@ class Controller:
 			raise IllegalAccessException
 		if self.current_sale is None:
 			raise NoCurrentSaleException
+
 		if index-1 >= len(self.sale_line_items):
 			return None
 		return self.sale_line_items[index-1]
@@ -487,8 +494,9 @@ class Controller:
 			raise IllegalAccessException
 		if self.current_sale is None:
 			raise NoCurrentSaleException
+
 		if self.get_current_sale().get_number_sale_line_items() == 0:
-			return None
+			return None # Why shouldn't this raise IllegalOperationException? There's nothing in controller_test() testing for this.
 		item = self.sale_line_items[index - 1]
 		product = self.search_product(item.upc)
 		if product is None:
@@ -516,7 +524,7 @@ class Controller:
 			raise NoCurrentSaleException
 
 		if self.get_current_sale().get_number_sale_line_items() == 0:
-			return None
+			return None # Why shouldn't this raise IllegalOperationException? There's nothing in controller_test() testing for this.
 		output = ""
 		for line_code in range(1, len(self.sale_line_items) + 1):
 			line = self.print_sale_line_item(line_code)

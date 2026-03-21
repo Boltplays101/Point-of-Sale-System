@@ -1,1 +1,2 @@
-# sale_dao_pickle.py
+from pickle import *
+

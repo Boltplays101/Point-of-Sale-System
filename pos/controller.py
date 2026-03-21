@@ -217,12 +217,10 @@ class Controller:
 	"""
 	def	delete_product(self, id):
 		if not self.check_login():
-			return None
-		
+			raise IllegalAccessException
 		product = self.search_product(id)
 		if product is None:
-			return None
-		
+			raise IllegalOperationException
 		self.products.remove(product)
 		return product
 	

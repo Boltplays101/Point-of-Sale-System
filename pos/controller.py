@@ -235,8 +235,7 @@ class Controller:
 	"""
 	def list_products(self):
 		if not self.check_login():
-			return None
-		
+			raise IllegalAccessException
 		return self.products
 	
 	#Sale Functions

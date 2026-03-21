@@ -262,7 +262,7 @@ class Controller:
 	"""
 	def search_sale(self, index):
 		if not self.check_login():
-			return None
+			raise IllegalAccessException
 		if index-1 >= len(self.sales):
 			return None
 		return self.sales[index-1]
@@ -278,7 +278,7 @@ class Controller:
 	"""
 	def list_sales(self):
 		if not self.check_login():
-			return None
+			raise IllegalAccessException
 		return self.sales
 	
 	"""
@@ -293,9 +293,9 @@ class Controller:
 	"""
 	def initiate_sale(self):
 		if not self.check_login():
-			return None
+			raise IllegalAccessException
 		if self.current_sale is not None:
-			return False
+			raise IllegalOperationException
 		self.current_sale = Sale(None, None, 0.00, 0.00, 0.00, 0.00)
 		return True
 

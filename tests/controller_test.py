@@ -295,7 +295,7 @@ class ControllerTest(TestCase):
 		# login
 		self.assertTrue(self.controller.login("user", "123456"), "login correctly")
 
-		# search an inexistent sale
+		# search an inexistent sale // WHY IS THIS NOT AN EXCEPTION???
 		self.assertIsNone(self.controller.search_sale(23), "searching inexistent sale returns None")
 
 		# search existing sales

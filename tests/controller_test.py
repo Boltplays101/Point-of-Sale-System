@@ -567,7 +567,7 @@ TOTAL SALE                                       -  42.40
 		# initiate first sale
 		self.controller.initiate_sale()
 
-		# cannot print sale receipt with no sale line items
+		# cannot print sale receipt with no sale line items // WHY IS THIS NOT AN EXCEPTION???
 		self.assertIsNone(self.controller.print_sale_receipt(), "cannot print sale receipt without adding at least one sale line item")
 
 		# finish first sale after adding one new line item

@@ -155,9 +155,10 @@ class Controller:
 	"""
 	def create_product(self, id, name, price):
 		if not self.check_login():
-			return None
+			raise IllegalAccessException
 		if self.id_exists(id):
 			raise IllegalOperationException
+
 		new_product = Product(id, name, price)
 		self.products.append(new_product)
 		return new_product
@@ -174,6 +175,7 @@ class Controller:
 	def retrieve_products(self, keyword):
 		if not self.check_login():
 			raise IllegalAccessException
+
 		return [p for p in self.products if keyword in p.name]
 	
 	"""
@@ -197,6 +199,7 @@ class Controller:
 		if new_id is not None and new_id != product.id:
 			if self.id_exists(new_id):
 				raise IllegalOperationException
+
 		if new_id is not None:
 			product.id = new_id
 		if new_name is not None:
@@ -221,6 +224,7 @@ class Controller:
 		product = self.search_product(id)
 		if product is None:
 			raise IllegalOperationException
+
 		self.products.remove(product)
 		return product
 	
@@ -236,6 +240,7 @@ class Controller:
 	def list_products(self):
 		if not self.check_login():
 			raise IllegalAccessException
+
 		return self.products
 	
 	#Sale Functions
@@ -263,6 +268,7 @@ class Controller:
 	def search_sale(self, index):
 		if not self.check_login():
 			raise IllegalAccessException
+
 		if index-1 >= len(self.sales):
 			return None
 		return self.sales[index-1]
@@ -279,6 +285,7 @@ class Controller:
 	def list_sales(self):
 		if not self.check_login():
 			raise IllegalAccessException
+
 		return self.sales
 	
 	"""
@@ -296,6 +303,7 @@ class Controller:
 			raise IllegalAccessException
 		if self.current_sale is not None:
 			raise IllegalOperationException
+
 		self.current_sale = Sale(None, None, 0.00, 0.00, 0.00, 0.00)
 		return True
 
@@ -314,6 +322,7 @@ class Controller:
 			raise IllegalAccessException
 		if self.current_sale is None:
 			raise NoCurrentSaleException
+
 		self.current_sale = None
 
 	"""
@@ -328,6 +337,7 @@ class Controller:
 	def get_current_sale(self):
 		if not self.check_login():
 			raise IllegalAccessException
+
 		return self.current_sale
 	
 	"""
@@ -342,6 +352,7 @@ class Controller:
 	def get_number_sales(self):
 		if not self.check_login():
 			raise IllegalAccessException
+
 		return self.cur_sale_id
 	
 	"""
@@ -355,9 +366,10 @@ class Controller:
 	"""
 	def print_sale_receipt(self):
 		if not self.check_login():
-			return None
+			raise IllegalAccessException
 		if self.current_sale is None:
-			return None
+			raise NoCurrentSaleException
+
 		if self.get_current_sale().get_number_sale_line_items() == 0:
 			return None
 		if self.last_finished_sale is None:
@@ -377,11 +389,11 @@ class Controller:
 	"""
 	def finish_current_sale(self):
 		if not self.check_login():
-			return None
+			raise IllegalAccessException
 		if self.current_sale is None:
-			return None
+			raise NoCurrentSaleException
 		if self.get_current_sale().get_number_sale_line_items() == 0:
-			return None
+			raise IllegalOperationException
 		
 		finished_sale = self.current_sale
 		self.current_sale = None
@@ -409,10 +421,10 @@ class Controller:
 	"""
 	def add_new_sale_line_item(self, amount, code):
 		if not self.check_login():
-			return None
+			raise IllegalAccessException
 		if self.current_sale is None:
-			return None
-		
+			raise NoCurrentSaleException
+
 		product = self.search_product(code)
 		if product is None:
 			return None
@@ -434,9 +446,9 @@ class Controller:
 	"""
 	def create_sale_line_item(self, qty, price, id):
 		if not self.check_login():
-			return None
+			raise IllegalAccessException
 		if self.current_sale is None:
-			return None
+			raise NoCurrentSaleException
 		self.cur_item_id = self.cur_item_id + 1
 		item = SaleLineItem(self.cur_item_id, qty, price, id)
 		self.sale_line_items.append(item)
@@ -453,9 +465,9 @@ class Controller:
 	"""
 	def search_sale_line_item(self, index):
 		if not self.check_login():
-			return None
+			raise IllegalAccessException
 		if self.current_sale is None:
-			return None
+			raise NoCurrentSaleException
 		if index-1 >= len(self.sale_line_items):
 			return None
 		return self.sale_line_items[index-1]
@@ -472,9 +484,9 @@ class Controller:
 	"""
 	def print_sale_line_item(self, index):
 		if not self.check_login():
-			return None
+			raise IllegalAccessException
 		if self.current_sale is None:
-			return None
+			raise NoCurrentSaleException
 		if self.get_current_sale().get_number_sale_line_items() == 0:
 			return None
 		item = self.sale_line_items[index - 1]
@@ -499,9 +511,10 @@ class Controller:
 	"""
 	def print_sale_line_items(self):
 		if not self.check_login():
-			return None
+			raise IllegalAccessException
 		if self.current_sale is None:
-			return None
+			raise NoCurrentSaleException
+
 		if self.get_current_sale().get_number_sale_line_items() == 0:
 			return None
 		output = ""

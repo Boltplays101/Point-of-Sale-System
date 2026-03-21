@@ -173,8 +173,7 @@ class Controller:
 	"""
 	def retrieve_products(self, keyword):
 		if not self.check_login():
-			return None
-
+			raise IllegalAccessException
 		return [p for p in self.products if keyword in p.name]
 	
 	"""

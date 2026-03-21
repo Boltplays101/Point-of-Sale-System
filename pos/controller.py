@@ -140,7 +140,7 @@ class Controller:
 		for p in self.products:
 			if p.id == id:
 				return p
-		return None
+		raise IllegalAccessException
 
 	"""
 	Receives:
@@ -156,11 +156,8 @@ class Controller:
 	def create_product(self, id, name, price):
 		if not self.check_login():
 			return None
-		
-		
 		if self.id_exists(id):
-			return None
-
+			raise IllegalOperationException
 		new_product = Product(id, name, price)
 		self.products.append(new_product)
 		return new_product

@@ -327,7 +327,7 @@ class Controller:
 	"""
 	def get_current_sale(self):
 		if not self.check_login():
-			return None
+			raise IllegalAccessException
 		return self.current_sale
 	
 	"""
@@ -341,7 +341,7 @@ class Controller:
 	"""
 	def get_number_sales(self):
 		if not self.check_login():
-			return None
+			raise IllegalAccessException
 		return self.cur_sale_id
 	
 	"""

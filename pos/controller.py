@@ -190,16 +190,13 @@ class Controller:
 	"""
 	def update_product(self, search_id, new_id = None, new_name = None, new_price = None):
 		if not self.check_login():
-			return None
-		
+			raise IllegalAccessException
 		product = self.search_product(search_id)
 		if product is None:
-			return None
-		
+			raise IllegalOperationException
 		if new_id is not None and new_id != product.id:
 			if self.id_exists(new_id):
-				return None
-		
+				raise IllegalOperationException
 		if new_id is not None:
 			product.id = new_id
 		if new_name is not None:

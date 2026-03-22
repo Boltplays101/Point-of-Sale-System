@@ -29,10 +29,10 @@ class ProductDAO:
     def create_product(self, product:Product):
         if self.id_exists(id): raise IllegalOperationException
         self.products.append(product)
-        return bool(True)
+        return True
     
-    def retrieve_products(self, search_string):
-        return [p for p in self.products if search_string in p.name]
+    def retrieve_products(self, name):
+        return [p for p in self.products if name in p.name]
     
     def update_product(self, key, product:Product):
         updated_product = self.search_product(key)
@@ -40,12 +40,12 @@ class ProductDAO:
         updated_product.id = product.id
         updated_product.name = product.name
         updated_product.price = product.price
-        return bool(True)
+        return True
 
     def delete_product(self, key):
         product = self.search_product(key)
         self.products.remove(product)
-        return bool(True)
+        return True
     
     ### Derivative Methods
     

@@ -39,6 +39,7 @@ class ControllerTest(TestCase):
 		self.assertTrue(self.controller.login("ali", "@G00dPassw0rd"), "another user logging in")
 		self.assertTrue(self.controller.logout(), "can log out again")
 
+    ##### PRODUCT TESTS #####
 
 	def test_create_search_product(self):
 		# some products that will be created
@@ -271,6 +272,7 @@ class ControllerTest(TestCase):
 		self.assertEqual(expected_product_2, products_list[0], "product 2 is the first in the list of products")
 		self.assertEqual(expected_product_4, products_list[1], "product 4 is the second in the list of products")
 
+    ##### SALE TESTS #####
 
 	def test_search_sale(self):
 		# some sales that could be searched

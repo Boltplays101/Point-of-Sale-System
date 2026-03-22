@@ -6,6 +6,7 @@ from pos.sale_line_item import SaleLineItem
 from pos.sale import Sale
 from pos.sale_line_item import SaleLineItem
 from pos.dao.product_dao_json import ProductDAO
+from pos.dao.sale_dao_pickle import SaleDAO
 from pos.exception.invalid_login_exception import InvalidLoginException
 from pos.exception.duplicate_login_exception import DuplicateLoginException
 from pos.exception.invalid_logout_exception import InvalidLogoutException
@@ -32,15 +33,8 @@ class Controller:
 		self.password = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
 		self.password2 = "6394ffec21517605c1b426d43e6fa7eb0cff606ded9c2956821c2c36bfee2810"
 		self.logged_in = False
-		# Products
 		self.product_dao = ProductDAO()
-		# Sales
-		self.sales = []
-		self.sale_line_items = []
-		self.current_sale = None
-		self.last_finished_sale = None
-		self.cur_sale_id = 0
-		self.cur_item_id = 0
+		self.sale_dao = SaleDAO()
 		# Meta Tags
 		self.autosave = False
 
@@ -137,167 +131,46 @@ class Controller:
 		if not self.check_login(): raise IllegalAccessException
 		return self.product_dao.list_products()
 	
-	#Sale Functions
+	#Sale Functions --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	
-	"""
-	Receives:
-		sale = an existing sale | Sale
-	Function:
-		Adds sale to the list of sale's
-	Returns:
-		Nothing
-	"""
-	def add_sale(self, sale):
-		self.sales.append(sale)
+	def add_sale(self, sale:Sale):
+		self.sale_dao.sales.append(sale)
 	
-	"""
-	Receives:
-		index = search index  
-	Function:
-		Finds the sale at the given index in the list and returns it
-	Returns:
-		None if not logged in | index is out of bounds
-		The sale at the given index
-	"""
 	def search_sale(self, index):
-		if not self.check_login():
-			raise IllegalAccessException
-
-		if index-1 >= len(self.sales):
-			return None
-		return self.sales[index-1]
+		if not self.check_login(): raise IllegalAccessException
+		return self.sale_dao.search_sale(index)
 	
-	"""
-	Receives:
-		Nothing
-	Function:
-		Return the list of sales
-	Returns:
-		None if not logged in
-		The list of sale
-	"""
 	def list_sales(self):
-		if not self.check_login():
-			raise IllegalAccessException
-
-		return self.sales
+		if not self.check_login(): raise IllegalAccessException
+		return self.sale_dao.list_sales()
 	
-	"""
-	Receives:
-		Nothing
-	Function:
-		Initiates a sale in the variable current_sale
-	Returns:
-		None if not logged in
-		False if a sale already exists
-		True if it successfull initiates a sale
-	"""
 	def initiate_sale(self):
 		if not self.check_login():
 			raise IllegalAccessException
-		if self.current_sale is not None:
-			raise IllegalOperationException
+		return self.sale_dao.initiate_sale()
 
-		self.current_sale = Sale(None, None, 0.00, 0.00, 0.00, 0.00)
-		return True
-
-	"""
-	Receives:
-		Nothing
-	Function:
-		Cancels the current sale
-	Returns:
-		None if not logged in
-		False if there isn't a current sale
-		True if it successfully cancels the sale
-	"""
 	def cancel_current_sale(self):
-		if not self.check_login():
-			raise IllegalAccessException
-		if self.current_sale is None:
-			raise NoCurrentSaleException
+		if not self.check_login(): raise IllegalAccessException
+		return self.sale_dao.cancel_current_sale()
 
-		self.current_sale = None
-
-	"""
-	Receives:
-		Nothing
-	Function:
-		Return the current sale
-	Returns:
-		None if not logged in
-		Current sale
-	"""
 	def get_current_sale(self):
-		if not self.check_login():
-			raise IllegalAccessException
-
-		return self.current_sale
+		if not self.check_login(): raise IllegalAccessException
+		return self.sale_dao.current_sale
 	
-	"""
-	Receives:
-		Nothing
-	Function:
-		Returns the number of sales
-	Returns:
-		None if not logged in
-		The number of sales
-	"""
 	def get_number_sales(self):
-		if not self.check_login():
-			raise IllegalAccessException
-
-		return self.cur_sale_id
+		if not self.check_login(): raise IllegalAccessException
+		return self.sale_dao.cur_sale_id
 	
-	"""
-	Receives:
-		Nothing
-	Function:
-		Prints the sale receipt from the Sale class
-	Returns:
-		None if not logged in | there isn't a current sale | there are no sale_line_item's 
-			| no previous sale
-	"""
 	def print_sale_receipt(self):
-		if not self.check_login():
-			raise IllegalAccessException
-		if self.current_sale is None:
-			raise NoCurrentSaleException
+		if not self.check_login(): raise IllegalAccessException
+		if self.sale_dao.current_sale is None: raise NoCurrentSaleException
+		if self.get_current_sale().get_number_sale_line_items() == 0: raise IllegalOperationException
+		if self.sale_dao.last_finished_sale is None: return None
+		print(self.sale_dao.last_finished_sale.get_sale_receipt())
 
-		if self.get_current_sale().get_number_sale_line_items() == 0:
-			return None
-		if self.last_finished_sale is None:
-			return None
-
-		print(self.last_finished_sale.get_sale_receipt())
-
-	"""
-	Receives:
-		Nothing
-	Function:
-		Finish the current sale: sets the current sale none, sets the prevous sale to this sale,
-		calls print_sale_receipt and returns the finished sale
-	Returns:
-		None if not logged in  there isn't a current sale | there are no sale_line_item's
-		The finished sale
-	"""
 	def finish_current_sale(self):
-		if not self.check_login():
-			raise IllegalAccessException
-		if self.current_sale is None:
-			raise NoCurrentSaleException
-		if self.get_current_sale().get_number_sale_line_items() == 0:
-			raise IllegalOperationException
-		
-		finished_sale = self.current_sale
-		self.current_sale = None
-		self.cur_sale_id = self.cur_sale_id + 1
-		finished_sale.id = self.cur_sale_id
-
-		finished_sale.controller = self
-
-		self.last_finished_sale = finished_sale
-
+		if not self.check_login(): raise IllegalAccessException
+		finished_sale = self.sale_dao.finish_current_sale()
 		self.print_sale_receipt()
 		return finished_sale
 

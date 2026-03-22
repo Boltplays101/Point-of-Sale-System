@@ -6,42 +6,48 @@ from pos.product import Product
 from pos.configuration import Configuration
 from pos.exception.illegal_operation_exception import IllegalOperationException
 
-class ProductDAOJSON:
+class ProductDAO:
     def __init__(self) -> None:
         self.products:list[Product] = []
         config = Configuration()
         self.autosave = config.autosave
+        self.savefile = config.products_file
         return
     
-    def search_product(self, id):
+    ### Helper Methods
+    
+    def search_product(self, key):
         for product in self.products:
-            if product.id == id: return product
+            if product.id == key: return product
         raise IllegalOperationException
     
-    def id_exists(self, id) -> bool:
+    def id_exists(self, id):
         return bool([p for p in self.products if p.id == id])
     
-    def create_product(self, id, name, price) -> Product:
+    ### CRUD
+    
+    def create_product(self, product:Product):
         if self.id_exists(id): raise IllegalOperationException
-        new_product = Product(id, name, price)
-        self.products.append(new_product)
-        return new_product
+        self.products.append(product)
+        return bool(True)
     
-    def retrieve_products(self, name) -> list[Product]:
-        return [p for p in self.products if name in p.name]
+    def retrieve_products(self, search_string):
+        return [p for p in self.products if search_string in p.name]
     
-    def update_product(self, old_id, new_id, new_name, new_price):
-        if old_id != new_id and self.id_exists(new_id): raise IllegalOperationException
-        product = self.search_product(old_id)
-        product.id = new_id
-        product.name = new_name
-        product.price = new_price
-        return product
+    def update_product(self, key, product:Product):
+        updated_product = self.search_product(key)
+        if product.id != updated_product.id and self.id_exists(product.id): raise IllegalOperationException
+        updated_product.id = product.id
+        updated_product.name = product.name
+        updated_product.price = product.price
+        return bool(True)
 
-    def delete_product(self, id) -> Product:
-        product = self.search_product(id)
+    def delete_product(self, key):
+        product = self.search_product(key)
         self.products.remove(product)
-        return product
+        return bool(True)
+    
+    ### Derivative Methods
     
     def list_products(self):
         return self.products

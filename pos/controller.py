@@ -5,7 +5,7 @@ from pos.product import Product
 from pos.sale_line_item import SaleLineItem
 from pos.sale import Sale
 from pos.sale_line_item import SaleLineItem
-from pos.dao.product_dao_json import ProductDAOJSON
+from pos.dao.product_dao_json import ProductDAO
 from pos.exception.invalid_login_exception import InvalidLoginException
 from pos.exception.duplicate_login_exception import DuplicateLoginException
 from pos.exception.invalid_logout_exception import InvalidLogoutException
@@ -33,7 +33,7 @@ class Controller:
 		self.password2 = "6394ffec21517605c1b426d43e6fa7eb0cff606ded9c2956821c2c36bfee2810"
 		self.logged_in = False
 		# Products
-		self.product_dao = ProductDAOJSON()
+		self.product_dao = ProductDAO()
 		# Sales
 		self.sales = []
 		self.sale_line_items = []
@@ -116,22 +116,18 @@ class Controller:
 
 	def create_product(self, id, name, price):
 		if not self.check_login(): raise IllegalAccessException
-		return self.product_dao.create_product(id, name, price)
+		new_product = Product(id, name, price)
+		return self.product_dao.create_product(new_product)
 
 	def retrieve_products(self, keyword):
 		if not self.check_login(): raise IllegalAccessException
 		return self.product_dao.retrieve_products(keyword)
 	
-	def update_product(self, search_id, new_id = None, new_name = None, new_price = None):
-		'''I opted to not to refactor this just yet. I need more info. Do we need the default values?'''
+	def update_product(self, search_id, new_id, new_name, new_price): #(self, search_id, new_id = None, new_name = None, new_price = None):
+		'''Still need more info. Do we need the default values?'''
 		if not self.check_login(): raise IllegalAccessException
-		product = self.search_product(search_id)
-		if product is None: raise IllegalOperationException
-		if new_id is not None and new_id != product.id and self.id_exists(new_id): raise IllegalOperationException
-		if new_id is not None: product.id = new_id
-		if new_name is not None: product.name = new_name
-		if new_price is not None: product.price = new_price
-		return product
+		new_product = Product(new_id, new_name, new_price)
+		return self.product_dao.update_product(search_id, new_product)
 
 	def	delete_product(self, id):
 		if not self.check_login(): raise IllegalAccessException

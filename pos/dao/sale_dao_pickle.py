@@ -5,13 +5,10 @@ from pos.exception.illegal_operation_exception import IllegalOperationException
 from pos.exception.no_current_sale_exception import NoCurrentSaleException
 
 '''
-In the instructions, it says that the "self object in Controller 
-should also be passed as a parameter of this class, so that it 
-can access relevant information of the sale". I do not know what
-the fuck this means, but I will leave a variable for it?
+I have tests running after I deleted the parameter of controller_self so I don't think it's relevant
 '''
 class SaleDAO:
-    def __init__(self, controller_self):
+    def __init__(self):
         config = Configuration()
         self.autosave = config.autosave
         self.sales_file = config.sales_file

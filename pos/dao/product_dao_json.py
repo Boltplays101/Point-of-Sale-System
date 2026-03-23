@@ -1,7 +1,7 @@
 import json
-import product_dao
-from product_encoder import ProductEncoder
-from product_decoder import ProductDecoder
+import pos.dao.product_dao
+from pos.dao.product_encoder import ProductEncoder
+from pos.dao.product_decoder import ProductDecoder
 from pos.product import Product
 from pos.configuration import Configuration
 from pos.exception.illegal_operation_exception import IllegalOperationException

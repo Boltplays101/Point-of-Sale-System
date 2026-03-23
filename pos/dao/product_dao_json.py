@@ -12,6 +12,13 @@ class ProductDAO:
         config = Configuration()
         self.autosave = config.autosave
         self.savefile = config.products_file
+        try:
+            with open(self.savefile, 'r') as file:
+                self.products = json.loads(file.read(), cls=ProductDecoder)
+            #file.close()
+        except Exception as e:
+            #print(e)
+            self.products = []
         return
     
     ### Helper Methods
@@ -29,6 +36,7 @@ class ProductDAO:
     def create_product(self, product:Product):
         if self.id_exists(id): raise IllegalOperationException
         self.products.append(product)
+        with open(self.savefile, "w") as file: file.write(json.dumps(self.products, cls=ProductEncoder))
         return True
     
     def retrieve_products(self, name):
@@ -40,11 +48,13 @@ class ProductDAO:
         updated_product.id = product.id
         updated_product.name = product.name
         updated_product.price = product.price
+        with open(self.savefile, "w") as file: file.write(json.dumps(self.products, cls=ProductEncoder))
         return True
 
     def delete_product(self, key):
         product = self.search_product(key)
         self.products.remove(product)
+        with open(self.savefile, "w") as file: file.write(json.dumps(self.products, cls=ProductEncoder))
         return True
     
     ### Derivative Methods

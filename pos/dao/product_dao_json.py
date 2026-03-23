@@ -30,19 +30,18 @@ class ProductDAO:
         raise IllegalOperationException("Product not found")
     
     def id_exists(self, id):
-        return any((p.id if hasattr(p, "id") else p["id"]) == id for p in self.products)
+        return any(p.id == id for p in self.products)
     
     ### CRUD
     
     def create_product(self, product:Product):
-        if self.id_exists(id): raise IllegalOperationException
+        if self.id_exists(product.id): return None
         self.products.append(product)
         with open(self.savefile, "w") as file: file.write(json.dumps(self.products, cls=ProductEncoder))
         return product
     
     def retrieve_products(self, name):
-        return [p for p in self.products if name in p["name"]]
-
+        return [p for p in self.products if name in p.name]
     
     def update_product(self, key, product:Product):
         updated_product = self.search_product(key)

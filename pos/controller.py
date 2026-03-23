@@ -120,7 +120,11 @@ class Controller:
 	def create_product(self, id, name, price):
 		if not self.check_login(): raise IllegalAccessException
 		new_product = Product(id, name, price)
-		return self.product_dao.create_product(new_product)
+		product = self.product_dao.create_product(new_product)
+		if product is None:
+			raise IllegalOperationException
+		else:
+			return product
 
 	def retrieve_products(self, keyword):
 		if not self.check_login(): raise IllegalAccessException

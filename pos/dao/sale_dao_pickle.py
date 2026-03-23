@@ -14,7 +14,7 @@ class SaleDAO:
     def __init__(self, controller_self):
         config = Configuration()
         self.autosave = config.autosave
-        self.savefile = config.sales_file
+        self.sales_file = config.sales_file
         self.sales:list[Sale] = [] # Sales are listed in a queue.
         self.sale_line_items = []
         self.current_sale = None
@@ -22,9 +22,11 @@ class SaleDAO:
         self.cur_sale_id = 0
         self.cur_item_id = 0
         try:
-            self.sales = 
+            with open(self.sales_file, 'rb') as file:
+                self.sales = load(file)
         except Exception as e:
             #print(e) # test prints.
+            self.sales = []
         return
 
     ### Helper Methods
@@ -38,12 +40,13 @@ class SaleDAO:
     def initiate_sale(self):
         if self.current_sale is not None: raise IllegalOperationException
         self.current_sale = Sale(None, None, 0.00, 0.00, 0.00, 0.00)
-        
+        with open(self.sales_file, 'wb') as file: dump(self.sales, file)
         return True
     
     def cancel_current_sale(self):
         if self.current_sale is None: raise NoCurrentSaleException
         self.current_sale = None
+        with open(self.sales_file, 'wb') as file: dump(self.sales, file)
         return
     
     def finish_current_sale(self):
@@ -55,5 +58,6 @@ class SaleDAO:
         finished_sale.id = self.cur_sale_id
         finished_sale.controller = self
         self.last_finished_sale - finished_sale
+        with open(self.sales_file, 'wb') as file: dump(self.sales, file)
         return finished_sale
     

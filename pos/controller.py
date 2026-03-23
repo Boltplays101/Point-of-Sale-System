@@ -7,6 +7,7 @@ from pos.sale import Sale
 from pos.sale_line_item import SaleLineItem
 from pos.dao.product_dao_json import ProductDAO
 from pos.dao.sale_dao_pickle import SaleDAO
+from pos.configuration import Configuration
 from pos.exception.invalid_login_exception import InvalidLoginException
 from pos.exception.duplicate_login_exception import DuplicateLoginException
 from pos.exception.invalid_logout_exception import InvalidLogoutException
@@ -26,17 +27,28 @@ class Controller:
 		Nothing
 	"""
 	def __init__(self):
-		# Login
+		config = Configuration()
+		self.autosave = config.autosave
+		self.usernames = []
+		self.passwords = []
+		with open(config.users_file, 'r') as file:
+			for line in file.readlines():
+				line_list = line.strip().split(',')
+				self.usernames.append(line_list[0])
+				self.passwords.append(line_list[1])
+				continue
+			#file.close()
+		
+		'''
 		self.username = "user"
 		self.username2 = "ali"
 		self.username3 = "kala"
 		self.password = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
 		self.password2 = "6394ffec21517605c1b426d43e6fa7eb0cff606ded9c2956821c2c36bfee2810"
+		'''
 		self.logged_in = False
 		self.product_dao = ProductDAO()
 		self.sale_dao = SaleDAO()
-		# Meta Tags
-		self.autosave = False
 
 	#Login Functions
 
@@ -52,15 +64,14 @@ class Controller:
 		True if the username and passoword are both correct
 	"""
 	def login(self, user, pwd):
-		if self.logged_in:
-			raise DuplicateLoginException
-
+		if self.logged_in: raise DuplicateLoginException
 		password_hash = self.get_password_hash(pwd)
-		if (user == self.username and password_hash == self.password) or (user == self.username2 and password_hash == self.password2):
-			self.logged_in = True
-			return True
-		else:
-			raise InvalidLoginException
+		for username, password in zip(self.usernames, self.passwords):
+			if username == user and password == password_hash:
+				self.logged_in = True
+				return True
+			continue
+		raise InvalidLoginException
 
 	"""
 	Receives:
@@ -73,8 +84,7 @@ class Controller:
 		True if logged in and successfully loggod out
 	"""
 	def logout(self):
-		if not self.logged_in:
-			raise InvalidLogoutException
+		if not self.logged_in: raise InvalidLogoutException
 		else:
 			self.logged_in = False
 			return True
@@ -91,8 +101,7 @@ class Controller:
 		True if logged in
 	"""
 	def check_login(self):
-		if not self.logged_in:
-			return None
+		if not self.logged_in: return None
 		return True
 	
 	""" New File Here """

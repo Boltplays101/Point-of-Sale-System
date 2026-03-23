@@ -6,6 +6,7 @@ class ProductDecoder(json.JSONDecoder):
         super().__init__(object_hook=self.object_hook, *args, **kwargs)
         return
     
-    def object_hook(self, dct):
-        if '__type__' in dct and dct['__type__'] == 'Car': return Product(dct['id'], dct['name'], dct['price'])
-        return dct
+    def object_hook(self, obj):
+        if obj.get("__type__") == "Product":
+            return Product(id = obj["id"], name = obj["name"], price = obj["Price"])
+        return obj

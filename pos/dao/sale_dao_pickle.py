@@ -1,5 +1,6 @@
 from pickle import *
 from pos.sale import Sale
+from pos.sale_line_item import SaleLineItem
 from pos.configuration import Configuration
 from pos.exception.illegal_operation_exception import IllegalOperationException
 from pos.exception.no_current_sale_exception import NoCurrentSaleException
@@ -45,6 +46,7 @@ class SaleDAO:
     def cancel_current_sale(self):
         if self.current_sale is None: raise NoCurrentSaleException
         self.current_sale = None
+        self.cur_item_id = 0
         with open(self.sales_file, 'wb') as file: dump(self.sales, file)
         return
     
@@ -59,6 +61,8 @@ class SaleDAO:
         finished_sale.id = self.cur_sale_id
         finished_sale.controller = self
 
+        self.cur_item_id = 0
+
         self.last_finished_sale = finished_sale
         self.sales.append(finished_sale)
 
@@ -67,7 +71,17 @@ class SaleDAO:
         
         return finished_sale
     
-    def add_sale_line_item(self, item):
+    def add_sale_line_item(self, quantity, price, upc):
         if self.current_sale is None: raise NoCurrentSaleException
+        self.cur_item_id = self.cur_item_id + 1
+        item = SaleLineItem(self.cur_item_id, quantity, price, upc)
         self.current_sale.add_item(item)
+        self.sale_line_items.append(item)
         return item
+    
+    def search_for_sale_line_item(self, index):
+        if self.current_sale is None: raise NoCurrentSaleException
+        if index-1 >= len(self.sale_line_items):
+            return None
+        item = self.sale_line_items[index-1] 
+        return self.sale_line_items[index-1]

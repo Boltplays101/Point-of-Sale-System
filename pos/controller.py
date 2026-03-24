@@ -50,8 +50,6 @@ class Controller:
 		self.product_dao = ProductDAO()
 		self.sale_dao = SaleDAO()
 
-		self.cur_item_id = 0
-
 	#Login Functions
 
 	"""
@@ -165,6 +163,7 @@ class Controller:
 
 	def cancel_current_sale(self):
 		if not self.check_login(): raise IllegalAccessException
+		self.cur_item_id = 0
 		return self.sale_dao.cancel_current_sale()
 
 	def get_current_sale(self):
@@ -205,6 +204,7 @@ class Controller:
 		if self.get_current_sale().get_number_sale_line_items() == 0: raise IllegalOperationException
 		finished_sale = self.sale_dao.finish_current_sale()
 		self.print_sale_receipt()
+		self.cur_item_id = 0
 		return finished_sale
 
 	# Sale Line Functions
@@ -219,14 +219,12 @@ class Controller:
 		None if not logged in | there isn't a current sale | if the product doesn't exist
 		The sale_line_item
 	"""
-	def add_new_sale_line_item(self, amount, code):
+	def add_new_sale_line_item(self, amount, upc):
 		if not self.check_login(): raise IllegalAccessException
 		if self.get_current_sale() is None: raise NoCurrentSaleException
-		product = self.search_product(code)
+		product = self.search_product(upc)
 		if product is None: raise InvalidProductException
-		self.cur_item_id = self.cur_item_id + 1
-		item = SaleLineItem(self.cur_item_id, amount, product.price, code)
-		return self.sale_dao.add_sale_line_item(item)
+		return self.sale_dao.add_sale_line_item(amount, product.price, upc)
 
 	"""
 	Receives:
@@ -240,15 +238,9 @@ class Controller:
 		The new sale_line_item
 	"""
 	def create_sale_line_item(self, qty, price, id):
-		if not self.check_login():
-			raise IllegalAccessException
-		if self.get_current_sale is None:
-			raise NoCurrentSaleException
-
-		self.cur_item_id = self.cur_item_id + 1
-		item = SaleLineItem(self.cur_item_id, qty, price, id)
-		self.sale_line_items.append(item)
-		return item
+		if not self.check_login(): raise IllegalAccessException
+		if self.get_current_sale is None: raise NoCurrentSaleException
+		return self.sale_dao.add_sale_line_item(qty, price, id)
 	
 	"""
 	Receives:
@@ -260,14 +252,8 @@ class Controller:
 		The item
 	"""
 	def search_sale_line_item(self, index):
-		if not self.check_login():
-			raise IllegalAccessException
-		if self.get_current_sale is None:
-			raise NoCurrentSaleException
-
-		if index-1 >= len(self.sale_line_items):
-			return None
-		return self.sale_line_items[index-1]
+		if not self.check_login(): raise IllegalAccessException
+		return self.sale_dao.search_for_sale_line_item(index)
 	
 	"""
 	Receives:

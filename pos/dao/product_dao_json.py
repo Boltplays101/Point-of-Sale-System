@@ -27,7 +27,8 @@ class ProductDAO:
         for p in self.products:
             if p.id == key:
                 return p
-        raise IllegalOperationException("Product not found")
+        return None
+        # raise IllegalOperationException("Product not found")
     
     def id_exists(self, id):
         return any(p.id == id for p in self.products)
@@ -53,9 +54,17 @@ class ProductDAO:
         return True
 
     def delete_product(self, key):
+        if not self.products:
+            raise IllegalOperationException
         product = self.search_product(key)
+        if product is None:
+            return False  # or raise an exception
+
         self.products.remove(product)
-        with open(self.savefile, "w") as file: file.write(json.dumps(self.products, cls=ProductEncoder))
+
+        with open(self.savefile, "w") as file:
+            file.write(json.dumps(self.products, cls=ProductEncoder))
+
         return True
     
     ### Derivative Methods

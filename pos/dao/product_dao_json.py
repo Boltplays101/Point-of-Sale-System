@@ -57,7 +57,8 @@ class ProductDAO:
     def retrieve_products(self, name):
         return [p for p in self.products if name in p.name]
     
-    def update_product(self, key, product:Product):
+    def update_product(self, key, product):
+        if not self.products: raise IllegalOperationException
         updated_product = self.search_product(key)
         if product.id != updated_product.id and self.id_exists(product.id): raise IllegalOperationException
 

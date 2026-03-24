@@ -305,7 +305,7 @@ class Controller:
 		if self.get_current_sale().get_number_sale_line_items() == 0:
 			return None # Why shouldn't this raise IllegalOperationException? There's nothing in controller_test() testing for this.
 		output = ""
-		for line_code in range(1, len(self.sale_dao.sale_line_items) + 1):
+		for line_code in range(1, self.sale_dao.cur_item_id + 1):
 			line = self.print_sale_line_item(line_code)
 			if line is not None:
 				output += line

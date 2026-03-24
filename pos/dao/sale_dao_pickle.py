@@ -29,7 +29,9 @@ class SaleDAO:
     ### Helper Methods
     
     def search_sale(self, index):
-        return self.sales[index-1] if index-1 >= len(self.sales) else None
+        i = index - 1
+        return self.sales[i] if 0 <= i < len(self.sales) else None
+
     
     def list_sales(self):
         return self.sales

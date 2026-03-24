@@ -15,7 +15,9 @@ class SaleLineItem:
         self.quantity = Decimal(str(quantity))
         self.price = Decimal(str(price))
         self.upc = upc
-        return
+        
+        self.product_name = None
+        
     def __eq__(self, other):
         return self.code == other.code # and self.quantity == other.quantity and self.price == other.price and self.upc == other.upc # Since the code it always increasing, there should never be a point where we need to compare anything else.
     def __repr__(self):

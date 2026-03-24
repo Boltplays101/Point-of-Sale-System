@@ -160,8 +160,7 @@ class Controller:
 		return self.sale_dao.list_sales()
 	
 	def initiate_sale(self):
-		if not self.check_login():
-			raise IllegalAccessException
+		if not self.check_login(): raise IllegalAccessException
 		return self.sale_dao.initiate_sale()
 
 	def cancel_current_sale(self):
@@ -178,13 +177,18 @@ class Controller:
 	
 	def print_sale_receipt(self):
 		if not self.check_login(): raise IllegalAccessException
-		if self.sale_dao.current_sale is None: raise NoCurrentSaleException
-		if self.get_current_sale().get_number_sale_line_items() == 0: raise IllegalOperationException
 		if self.sale_dao.last_finished_sale is None: return None
+
+		for item in self.sale_dao.last_finished_sale.sale_items:
+			product = self.search_product(item.upc)
+			item.product_name = product.name if product else f"Product {item.upc}"
+
 		print(self.sale_dao.last_finished_sale.get_sale_receipt())
 
 	def finish_current_sale(self):
 		if not self.check_login(): raise IllegalAccessException
+		if self.get_current_sale() is None: raise NoCurrentSaleException
+		if self.get_current_sale().get_number_sale_line_items() == 0: raise IllegalOperationException
 		finished_sale = self.sale_dao.finish_current_sale()
 		self.print_sale_receipt()
 		return finished_sale

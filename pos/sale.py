@@ -118,8 +118,7 @@ class Sale:
         lines_print.append("ITEM NAME                      -    QTY x   UNIT - SUBTOTAL")
         lines_print.append("")
         for item in self.sale_items:
-            product = self.controller.search_product(item.upc)
-            name = product.name if product else f"Product {item.product_id}"
+            name = item.product_name or f"Product {item.product_id}"
 
             qty = f"{item.quantity:.2f}"
             unit = f"{item.price:.2f}"

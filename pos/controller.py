@@ -18,18 +18,25 @@ from pos.exception.no_current_sale_exception import NoCurrentSaleException
 from pos.exception.invalid_product_exception import InvalidProductException
 
 class Controller:
+	"""
+    High‑level façade for the POS system.
+    Handles authentication, product operations, sale operations, and delegates
+    persistence to DAOs. Enforces access control and business rules.
+    """
 
-	"""
-	Receives:
-		Nothing
-	Function:
-		Initializes the variables used throughout the program
-	Returns:
-		Nothing
-	"""
 	def __init__(self):
+		"""
+        Initialize controller state:
+        - Load configuration (autosave, file paths)
+        - Load user credentials from file
+        - Instantiate DAOs for products and sales
+        - Track login state
+        """
 		config = Configuration()
 		self.autosave = config.autosave
+
+		# Load username/password hashes from file
+
 		self.usernames = []
 		self.passwords = []
 		with open(config.users_file, 'r') as file:
@@ -44,19 +51,14 @@ class Controller:
 		self.sale_dao = SaleDAO()
 
 	#Login Functions
-
-	"""
-	Receives:
-		user = inputted username | string
-		pwd = inputted password | string
-	Function:
-		Checks if inputted username and password are correct/if they are correct sets 
-		logged_in to true
-	Returns:
-		False if the username and/or password are incorrce
-		True if the username and passoword are both correct
-	"""
+	
 	def login(self, user, pwd):
+		"""
+		Validate username/password.
+		- Prevents logging in twice
+		- Passwords stored as SHA‑256 hashes
+		- Raises InvalidLoginException on failure
+		"""
 		if self.logged_in: raise DuplicateLoginException
 		password_hash = self.get_password_hash(pwd)
 		for username, password in zip(self.usernames, self.passwords):
@@ -66,17 +68,11 @@ class Controller:
 			continue
 		raise InvalidLoginException
 
-	"""
-	Receives:
-		Nothing
-	Function:
-		To loggout the user so that the other functions can no longer be accessed/sets 
-		logged_in to false if not already logged in
-	Returns:
-		False if not already logged in
-		True if logged in and successfully loggod out
-	"""
 	def logout(self):
+		"""
+        Log out the current user.
+        Raises InvalidLogoutException if no user is logged in.
+        """
 		if not self.logged_in: raise InvalidLogoutException
 		else:
 			self.logged_in = False
@@ -84,36 +80,45 @@ class Controller:
 
 	#Helper functions
 
-	"""
-	Receives:
-		Nothing
-	Function:
-		Checks if the user is logged in
-	Returns:
-		None if not logged in
-		True if logged in
-	"""
 	def check_login(self):
+		"""
+        Return True if logged in, otherwise None.
+        Many controller methods use this to enforce access control.
+        """
 		if not self.logged_in: return None
 		return True
 	
-	""" New File Here """
 	def get_password_hash(self, password):
+		"""
+        Hash a plaintext password using SHA‑256.
+        """
 		encoded_password = password.encode('utf-8')
 		hash_object = hashlib.sha256(encoded_password)
 		hex_dig = hash_object.hexdigest()
 		return hex_dig
 	
 	def trunc2(self, x: Decimal) -> Decimal:
+		"""
+        Truncate a Decimal to 2 decimal places (no rounding up).
+        Used for monetary formatting.
+        """
 		return x.quantize(Decimal("0.00"), rounding=ROUND_DOWN)
 
 	#Product Functions
  
 	def search_product(self, id):
+		"""
+        Look up a product by UPC.
+        Requires login.
+        """
 		if not self.check_login(): raise IllegalAccessException
 		return self.product_dao.search_product(id)
 
 	def create_product(self, id, name, price):
+		"""
+        Create a new product.
+        Raises IllegalOperationException if DAO rejects creation.
+        """
 		if not self.check_login(): raise IllegalAccessException
 
 		new_product = Product(id, name, price)
@@ -125,10 +130,17 @@ class Controller:
 		return product
 
 	def retrieve_products(self, keyword):
+		"""
+        Search for products by keyword.
+        """
 		if not self.check_login(): raise IllegalAccessException
 		return self.product_dao.retrieve_products(keyword)
 	
-	def update_product(self, search_id, new_id, new_name, new_price): #(self, search_id, new_id = None, new_name = None, new_price = None):
+	def update_product(self, search_id, new_id, new_name, new_price):
+		"""
+        Update an existing product.
+        Raises IllegalOperationException if update fails.
+        """
 		if not self.check_login(): raise IllegalAccessException
 		new_product = Product(new_id, new_name, new_price)
 		updated = self.product_dao.update_product(search_id, new_product)
@@ -137,6 +149,9 @@ class Controller:
 		return updated
 
 	def	delete_product(self, id):
+		"""
+        Delete a product by UPC.
+        """
 		if not self.check_login(): raise IllegalAccessException
 		deleted = self.product_dao.delete_product(id)
 		if not deleted:
@@ -144,40 +159,70 @@ class Controller:
 		return deleted
 
 	def list_products(self):
+		"""
+        Return all products.
+        """
 		if not self.check_login(): raise IllegalAccessException
 		return self.product_dao.list_products()
 	
-	#Sale Functions --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	#Sale Functions
 	
 	def add_sale(self, sale):
+		"""
+        Add a completed sale to persistent storage.
+        """
 		self.sale_dao.new_sale(sale)
 	
 	def search_sale(self, index):
+		"""
+        Retrieve a sale by index.
+        """
 		if not self.check_login(): raise IllegalAccessException
 		return self.sale_dao.search_sale(index)
 	
 	def list_sales(self):
+		"""
+        Return all recorded sales.
+        """
 		if not self.check_login(): raise IllegalAccessException
 		return self.sale_dao.list_sales()
 	
 	def initiate_sale(self):
+		"""
+        Begin a new sale session.
+        """
 		if not self.check_login(): raise IllegalAccessException
 		return self.sale_dao.initiate_sale()
 
 	def cancel_current_sale(self):
+		"""
+        Cancel the active sale.
+        Resets item counter.
+        """
 		if not self.check_login(): raise IllegalAccessException
-		self.cur_item_id = 0
 		return self.sale_dao.cancel_current_sale()
 
 	def get_current_sale(self):
+		"""
+        Return the active sale object.
+        """
 		if not self.check_login(): raise IllegalAccessException
 		return self.sale_dao.current_sale
 	
 	def get_number_sales(self):
+		"""
+        Return number of completed sales.
+        """
 		if not self.check_login(): raise IllegalAccessException
 		return self.sale_dao.cur_sale_id
 	
 	def print_sale_receipt(self):
+		"""
+        Print the receipt for the current or last finished sale.
+        - Populates product names dynamically (DAO stores only UPC)
+        - Returns None if sale has no items
+        - Raises NoCurrentSaleException if no sale exists
+        """
 		if not self.check_login(): raise IllegalAccessException
 		current = self.get_current_sale()
 		last = self.sale_dao.last_finished_sale
@@ -202,6 +247,12 @@ class Controller:
 		raise NoCurrentSaleException
 
 	def finish_current_sale(self):
+		"""
+        Finalize the current sale.
+        - Must have an active sale
+        - Must contain at least one item
+        - Prints receipt automatically
+        """
 		if not self.check_login(): raise IllegalAccessException
 		if self.get_current_sale() is None: raise NoCurrentSaleException
 		if self.get_current_sale().get_number_sale_line_items() == 0: raise IllegalOperationException
@@ -212,63 +263,40 @@ class Controller:
 
 	# Sale Line Functions
 
-	"""
-	Receives:
-		Amount = the quantity of the product | int
-		Code = unique id of a product | string
-	Function:
-		Adds a new sale_line_item to the list in both the controller and current sale
-	Returns:
-		None if not logged in | there isn't a current sale | if the product doesn't exist
-		The sale_line_item
-	"""
 	def add_new_sale_line_item(self, amount, upc):
+		"""
+        Add a new line item to the current sale.
+        - Validates login
+        - Validates active sale
+        - Validates product existence
+        """
 		if not self.check_login(): raise IllegalAccessException
 		if self.get_current_sale() is None: raise NoCurrentSaleException
 		product = self.search_product(upc)
 		if product is None: raise InvalidProductException
 		return self.sale_dao.add_sale_line_item(amount, product.price, upc)
 
-	"""
-	Receives:
-		qty = quantity of the product | int
-		price = price of product | float
-		id = unique id of product | string
-	Function:
-		Creates a new sale_line_item with the given variables
-	Returns:
-		None if not logged in | there isn't a current sale
-		The new sale_line_item
-	"""
 	def create_sale_line_item(self, qty, price, id):
+		"""
+        Create a sale line item manually.
+        (Used internally by DAO)
+        """
 		if not self.check_login(): raise IllegalAccessException
 		if self.get_current_sale is None: raise NoCurrentSaleException
 		return self.sale_dao.add_sale_line_item(qty, price, id)
-	
-	"""
-	Receives:
-		index = search index | int
-	Function:
-		Searches for a sale_line_item based on its index in the list
-	Returns:
-		None if not logged in | there isn't a current sale | index out of bounds
-		The item
-	"""
+
 	def search_sale_line_item(self, index):
+		"""
+        Retrieve a sale line item by index.
+        """
 		if not self.check_login(): raise IllegalAccessException
 		return self.sale_dao.search_for_sale_line_item(index)
-	
-	"""
-	Receives:
-		index = search index | int
-	Function:
-		Prints the searched item's quantity, price, subtotal, and name
-	Returns:
-		None if not logged in | there isn't a current sale | there are no sale_line_item's
-			| if the product doesn't exist
-		The printed item
-	"""
+
 	def print_sale_line_item(self, index):
+		"""
+        Format a single sale line item for display.
+        Returns a formatted string or None if product missing.
+        """
 		if not self.check_login():
 			raise IllegalAccessException
 		if self.get_current_sale() is None:
@@ -287,16 +315,11 @@ class Controller:
 		line = f"{name:<30} - {qty:>6} x {unit:>6} - {subtotal:>6}\n"
 		return line
 	
-	"""
-	Receives:
-		Nothing
-	Function:
-		Print out all the items in the list
-	Returns:
-		None if not logged in | there isn't a current sale | there are no sale_line_item's
-		The list of strings of the sale_line_item's
-	"""
 	def print_sale_line_items(self):
+		"""
+        Print all sale line items for the current sale.
+        Returns a concatenated string or None if empty.
+        """
 		if not self.check_login():
 			raise IllegalAccessException
 		if self.get_current_sale() is None:

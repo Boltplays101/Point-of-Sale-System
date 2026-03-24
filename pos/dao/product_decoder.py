@@ -8,5 +8,5 @@ class ProductDecoder(json.JSONDecoder):
     
     def object_hook(self, obj):
         if obj.get("__type__") == "Product":
-            return Product(id = obj["id"], name = obj["name"], price = obj["Price"])
+            return Product(id = obj["id"], name = obj["name"], price = obj["price"])
         return obj

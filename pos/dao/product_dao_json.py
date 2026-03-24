@@ -30,7 +30,7 @@ class ProductDAO:
     def _save(self):
         if not self.autosave:
             return
-        
+
         temp_file = self.savefile + ".tmp"
 
         with open(temp_file, "w") as file:

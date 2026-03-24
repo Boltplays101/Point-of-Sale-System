@@ -177,13 +177,27 @@ class Controller:
 	
 	def print_sale_receipt(self):
 		if not self.check_login(): raise IllegalAccessException
-		if self.sale_dao.last_finished_sale is None: return None
+		current = self.get_current_sale()
+		last = self.sale_dao.last_finished_sale
+		if current is not None:
+			if current.get_number_sale_line_items() == 0:
+				return None
+			for item in self.sale_dao.last_finished_sale.sale_items:
+				product = self.search_product(item.upc)
+				item.product_name = product.name if product else f"Product {item.upc}"
 
-		for item in self.sale_dao.last_finished_sale.sale_items:
-			product = self.search_product(item.upc)
-			item.product_name = product.name if product else f"Product {item.upc}"
+			print(self.sale_dao.last_finished_sale.get_sale_receipt())
+			return
+		if last is not None:
+			if last.get_number_sale_line_items() == 0: 
+				return None
+			for item in self.sale_dao.last_finished_sale.sale_items:
+				product = self.search_product(item.upc)
+				item.product_name = product.name if product else f"Product {item.upc}"
 
-		print(self.sale_dao.last_finished_sale.get_sale_receipt())
+			print(self.sale_dao.last_finished_sale.get_sale_receipt())
+			return
+		raise NoCurrentSaleException
 
 	def finish_current_sale(self):
 		if not self.check_login(): raise IllegalAccessException

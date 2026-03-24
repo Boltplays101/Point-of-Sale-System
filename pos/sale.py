@@ -61,7 +61,7 @@ class Sale:
     Returns:
         The altered float
     """
-    def trunc2(self, x):
+    def trunc2(self, x: Decimal) -> Decimal:
         return x.quantize(Decimal("0.00"), rounding=ROUND_DOWN)
     def round2(self, x: Decimal) -> Decimal:
         return x.quantize(Decimal("0.00"), rounding=ROUND_HALF_UP)
@@ -76,20 +76,19 @@ class Sale:
         Nothing
     """
     def recalculate_totals(self, item):
-        # Convert everything to Decimal early
-        #print(item.quantity)
+        qty = Decimal(item.quantity)
+        price = Decimal(item.price)
+        st = qty * price
+        subtotal = self.trunc2(st)
 
-        qty = item.quantity
-        price = item.price
-        subtotal = self.trunc2(qty * price)
+        self.total = Decimal(self.total) + subtotal
 
-        self.total = subtotal
+        gst = self.round2(subtotal * Decimal("0.05"))
+        pst = self.round2(subtotal * Decimal("0.07"))
+        self.gst = Decimal(self.gst) + gst
+        self.pst = Decimal(self.pst) + pst
 
-        self.gst = self.round2(self.total * Decimal("0.05"))
-        self.pst = self.round2(self.total * Decimal("0.07"))
-
-
-        self.customer_total = self.total + self.gst + self.pst
+        self.customer_total = Decimal(self.customer_total) + subtotal + gst + pst
 
     """
     Returns:
@@ -122,7 +121,7 @@ class Sale:
 
             qty = f"{item.quantity:.2f}"
             unit = f"{item.price:.2f}"
-            subtotal = f"{item.quantity * item.price:.2f}"
+            subtotal = f"{self.trunc2(item.quantity * item.price):.2f}"
 
             line = f"{name:<30} - {qty:>6} x {unit:>6} - {subtotal:>6}"
             lines_print.append(line)

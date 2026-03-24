@@ -38,15 +38,7 @@ class Controller:
 				self.usernames.append(line_list[0])
 				self.passwords.append(line_list[1])
 				continue
-			#file.close()
-		
-		'''
-		self.username = "user"
-		self.username2 = "ali"
-		self.username3 = "kala"
-		self.password = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
-		self.password2 = "6394ffec21517605c1b426d43e6fa7eb0cff606ded9c2956821c2c36bfee2810"
-		'''
+
 		self.logged_in = False
 		self.product_dao = ProductDAO()
 		self.sale_dao = SaleDAO()
@@ -123,26 +115,33 @@ class Controller:
 
 	def create_product(self, id, name, price):
 		if not self.check_login(): raise IllegalAccessException
+
 		new_product = Product(id, name, price)
 		product = self.product_dao.create_product(new_product)
+
 		if product is None:
 			raise IllegalOperationException
-		else:
-			return product
+		
+		return product
 
 	def retrieve_products(self, keyword):
 		if not self.check_login(): raise IllegalAccessException
 		return self.product_dao.retrieve_products(keyword)
 	
 	def update_product(self, search_id, new_id, new_name, new_price): #(self, search_id, new_id = None, new_name = None, new_price = None):
-		'''Still need more info. Do we need the default values?'''
 		if not self.check_login(): raise IllegalAccessException
 		new_product = Product(new_id, new_name, new_price)
-		return self.product_dao.update_product(search_id, new_product)
+		updated = self.product_dao.update_product(search_id, new_product)
+		if not updated:
+			raise IllegalOperationException
+		return updated
 
 	def	delete_product(self, id):
 		if not self.check_login(): raise IllegalAccessException
-		return self.product_dao.delete_product(id)
+		deleted = self.product_dao.delete_product(id)
+		if not deleted:
+			raise IllegalOperationException
+		return deleted
 
 	def list_products(self):
 		if not self.check_login(): raise IllegalAccessException

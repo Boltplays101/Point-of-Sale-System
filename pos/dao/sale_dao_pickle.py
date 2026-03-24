@@ -1,4 +1,4 @@
-from pickle import *
+from pickle import load, dump
 from pos.sale import Sale
 from pos.sale_line_item import SaleLineItem
 from pos.configuration import Configuration
@@ -13,41 +13,50 @@ class SaleDAO:
         config = Configuration()
         self.autosave = config.autosave
         self.sales_file = config.sales_file
-        self.sales:list[Sale] = [] # Sales are listed in a queue.
-        self.sale_line_items = []
-        self.current_sale = None
-        self.last_finished_sale = None
+
+        self.sales: list[Sale] = []
+        self.current_sale: Sale | None = None
+        self.last_finished_sale: Sale | None = None
+            
         self.cur_sale_id = 0
         self.cur_item_id = 0
+        
         try:
             with open(self.sales_file, 'rb') as file:
                 self.sales = load(file)
-        except Exception as e:
-            #print(e) # test prints.
+        except Exception:
             self.sales = []
-        return
+        
+        if self.sales:
+            self.cur_sale_id = max(s.id for s in self.sales if s.id is not None)
+            
+            all_items = [
+                item.id
+                for sale in self.sales
+                for item in sale.sale_items
+            ]
+            self.cur_item_id = max(all_items) if all_items else 0
 
-    ### Helper Methods
+    # Helper Methods
     
     def search_sale(self, index):
         i = index - 1
         return self.sales[i] if 0 <= i < len(self.sales) else None
 
-    
     def list_sales(self):
         return self.sales
+    
+    # Sale LifeCycle
     
     def initiate_sale(self):
         if self.current_sale is not None: raise IllegalOperationException
         self.current_sale = Sale(None, None, 0.00, 0.00, 0.00, 0.00)
-        with open(self.sales_file, 'wb') as file: dump(self.sales, file)
         return True
     
     def cancel_current_sale(self):
         if self.current_sale is None: raise NoCurrentSaleException
         self.current_sale = None
         self.cur_item_id = 0
-        with open(self.sales_file, 'wb') as file: dump(self.sales, file)
         return
     
     def finish_current_sale(self):
@@ -71,17 +80,15 @@ class SaleDAO:
         
         return finished_sale
     
+    # Sale Line Items
+
     def add_sale_line_item(self, quantity, price, upc):
         if self.current_sale is None: raise NoCurrentSaleException
         self.cur_item_id = self.cur_item_id + 1
         item = SaleLineItem(self.cur_item_id, quantity, price, upc)
         self.current_sale.add_item(item)
-        self.sale_line_items.append(item)
         return item
     
     def search_for_sale_line_item(self, index):
         if self.current_sale is None: raise NoCurrentSaleException
-        if index-1 >= len(self.sale_line_items):
-            return None
-        item = self.sale_line_items[index-1] 
-        return self.sale_line_items[index-1]
+        return self.current_sale.get_sale_line_item(index)

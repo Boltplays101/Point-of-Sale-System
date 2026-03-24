@@ -97,6 +97,12 @@ class Sale:
     def get_number_sale_line_items(self):
         return len(self.sale_items)
     
+    def get_sale_line_item(self, index):
+        if index-1 >= len(self.sale_items):
+            return None
+        item = self.sale_items[index-1] 
+        return self.sale_items[index-1]
+    
     """
     Recieves:
         Nothing

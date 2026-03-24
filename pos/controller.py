@@ -50,6 +50,8 @@ class Controller:
 		self.product_dao = ProductDAO()
 		self.sale_dao = SaleDAO()
 
+		self.cur_item_id = 0
+
 	#Login Functions
 
 	"""
@@ -200,18 +202,13 @@ class Controller:
 		The sale_line_item
 	"""
 	def add_new_sale_line_item(self, amount, code):
-		if not self.check_login():
-			raise IllegalAccessException
-		if self.current_sale is None:
-			raise NoCurrentSaleException
+		if not self.check_login(): raise IllegalAccessException
+		if self.get_current_sale() is None: raise NoCurrentSaleException
 		product = self.search_product(code)
-		if product is None:
-			raise InvalidProductException
-
+		if product is None: raise InvalidProductException
 		self.cur_item_id = self.cur_item_id + 1
 		item = SaleLineItem(self.cur_item_id, amount, product.price, code)
-		self.sale_line_items.append(item)
-		return self.current_sale.add_item(amount, product)
+		return self.sale_dao.add_sale_line_item(item)
 
 	"""
 	Receives:
@@ -227,7 +224,7 @@ class Controller:
 	def create_sale_line_item(self, qty, price, id):
 		if not self.check_login():
 			raise IllegalAccessException
-		if self.current_sale is None:
+		if self.get_current_sale is None:
 			raise NoCurrentSaleException
 
 		self.cur_item_id = self.cur_item_id + 1
@@ -247,7 +244,7 @@ class Controller:
 	def search_sale_line_item(self, index):
 		if not self.check_login():
 			raise IllegalAccessException
-		if self.current_sale is None:
+		if self.get_current_sale is None:
 			raise NoCurrentSaleException
 
 		if index-1 >= len(self.sale_line_items):
@@ -267,7 +264,7 @@ class Controller:
 	def print_sale_line_item(self, index):
 		if not self.check_login():
 			raise IllegalAccessException
-		if self.current_sale is None:
+		if self.get_current_sale is None:
 			raise NoCurrentSaleException
 
 		if self.get_current_sale().get_number_sale_line_items() == 0:
@@ -295,7 +292,7 @@ class Controller:
 	def print_sale_line_items(self):
 		if not self.check_login():
 			raise IllegalAccessException
-		if self.current_sale is None:
+		if self.get_current_sale is None:
 			raise NoCurrentSaleException
 
 		if self.get_current_sale().get_number_sale_line_items() == 0:
@@ -306,16 +303,4 @@ class Controller:
 			if line is not None:
 				output += line
 
-		return output
-	
-
-
-		
-		
-			
-		
-
-		
-	
-
-	
+		return output	

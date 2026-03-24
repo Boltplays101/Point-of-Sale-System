@@ -48,12 +48,10 @@ class Sale:
     Returns:
         The newly added item
     """
-    def add_item(self, amount, product):
-        line_code = len(self.sale_items) + 1
-        new_item = SaleLineItem(line_code, amount, product.price, product.id)
-        self.sale_items.append(new_item)
-        self.recalculate_totals()
-        return new_item
+    def add_item(self, item):
+        self.sale_items.append(item)
+        self.recalculate_totals(item)
+        return item
     
     """
     Recieves:
@@ -77,16 +75,15 @@ class Sale:
     Returns:
         Nothing
     """
-    def recalculate_totals(self):
+    def recalculate_totals(self, item):
         # Convert everything to Decimal early
-        subtotals = []
-        for item in self.sale_items:
-            qty = Decimal(str(item.quantity))
-            price = Decimal(str(item.price))
-            subtotal = self.trunc2(qty * price)
-            subtotals.append(subtotal)
+        #print(item.quantity)
 
-        self.total = sum(subtotals)
+        qty = item.quantity
+        price = item.price
+        subtotal = self.trunc2(qty * price)
+
+        self.total = subtotal
 
         self.gst = self.round2(self.total * Decimal("0.05"))
         self.pst = self.round2(self.total * Decimal("0.07"))

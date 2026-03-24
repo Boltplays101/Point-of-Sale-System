@@ -51,12 +51,23 @@ class SaleDAO:
     def finish_current_sale(self):
         if self.current_sale is None: raise NoCurrentSaleException
         if self.current_sale.get_number_sale_line_items() == 0: return None
+
         finished_sale = self.current_sale
         self.current_sale = None
+
         self.cur_sale_id += 1
         finished_sale.id = self.cur_sale_id
         finished_sale.controller = self
-        self.last_finished_sale - finished_sale
-        with open(self.sales_file, 'wb') as file: dump(self.sales, file)
+
+        self.last_finished_sale = finished_sale
+        self.sales.append(finished_sale)
+
+        with open(self.sales_file, 'wb') as file: 
+            dump(self.sales, file)
+        
         return finished_sale
     
+    def add_sale_line_item(self, item):
+        if self.current_sale is None: raise NoCurrentSaleException
+        self.current_sale.add_item(item)
+        return item

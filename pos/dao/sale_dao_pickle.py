@@ -34,7 +34,7 @@ class SaleDAO:
             self.cur_sale_id = max(s.id for s in self.sales if s.id is not None)
 
             all_items = [
-                item.id
+                item.code
                 for sale in self.sales
                 for item in sale.sale_items
             ]

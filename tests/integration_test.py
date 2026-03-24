@@ -114,8 +114,6 @@ class IntegrationTest(TestCase):
 		self.reset_persistence()
 
 		# creating new products should not affect previous products
-		list_products = self.controller.list_products()
-		print(list_products)
 		actual_product = self.controller.search_product("629070500083")
 		self.assertIsNotNone(actual_product, "product created and retrieved cannot be null, regardless of search order")
 		self.assertEqual(expected_product_2, actual_product, "Kicking Horse Coffee product was created, retrieved and its data are correct regardless of search order")
@@ -316,7 +314,6 @@ class IntegrationTest(TestCase):
 		self.reset_persistence()
 
 		# listing products in a larger list
-		products_list = self.controller.list_products()
 		self.assertEqual(5, len(products_list), "list of products has size 5")
 		self.assertEqual(expected_product_1, products_list[0], "product 1 is the first in the list of products")
 		self.assertEqual(expected_product_2, products_list[1], "product 2 is the second in the list of products")

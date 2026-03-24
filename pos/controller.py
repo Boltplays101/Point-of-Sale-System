@@ -149,8 +149,8 @@ class Controller:
 	
 	#Sale Functions --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	
-	def add_sale(self, sale:Sale):
-		self.sale_dao.sales.append(sale)
+	def add_sale(self, sale):
+		self.sale_dao.new_sale(sale)
 	
 	def search_sale(self, index):
 		if not self.check_login(): raise IllegalAccessException

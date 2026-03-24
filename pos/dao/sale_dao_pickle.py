@@ -17,7 +17,7 @@ class SaleDAO:
         self.sales: list[Sale] = []
         self.current_sale: Sale | None = None
         self.last_finished_sale: Sale | None = None
-            
+
         self.cur_sale_id = 0
         self.cur_item_id = 0
         
@@ -26,10 +26,13 @@ class SaleDAO:
                 self.sales = load(file)
         except Exception:
             self.sales = []
+            
+            with open(self.sales_file, 'wb') as file:
+                dump(self.sales, file)
         
         if self.sales:
             self.cur_sale_id = max(s.id for s in self.sales if s.id is not None)
-            
+
             all_items = [
                 item.id
                 for sale in self.sales
@@ -38,6 +41,10 @@ class SaleDAO:
             self.cur_item_id = max(all_items) if all_items else 0
 
     # Helper Methods
+
+    def _save(self):
+        with open(self.sales_file, 'wb') as file:
+            dump(self.sales, file)
     
     def search_sale(self, index):
         i = index - 1
@@ -47,6 +54,11 @@ class SaleDAO:
         return self.sales
     
     # Sale LifeCycle
+
+    def new_sale(self, sale):
+        self.sales.append(sale)
+        if self.autosave:
+            self._save()
     
     def initiate_sale(self):
         if self.current_sale is not None: raise IllegalOperationException
@@ -57,7 +69,9 @@ class SaleDAO:
         if self.current_sale is None: raise NoCurrentSaleException
         self.current_sale = None
         self.cur_item_id = 0
-        return
+
+        if self.autosave:
+            self._save()
     
     def finish_current_sale(self):
         if self.current_sale is None: raise NoCurrentSaleException
@@ -68,15 +82,13 @@ class SaleDAO:
 
         self.cur_sale_id += 1
         finished_sale.id = self.cur_sale_id
-        finished_sale.controller = self
 
         self.cur_item_id = 0
 
         self.last_finished_sale = finished_sale
         self.sales.append(finished_sale)
 
-        with open(self.sales_file, 'wb') as file: 
-            dump(self.sales, file)
+        self._save()
         
         return finished_sale
     

@@ -14,22 +14,22 @@ class SaleDAO:
         self.autosave = config.autosave
         self.sales_file = config.sales_file
 
-        self.sales: list[Sale] = []
-        self.current_sale: Sale | None = None
-        self.last_finished_sale: Sale | None = None
+        self.sales = []
+        self.current_sale = None
+        self.last_finished_sale = None
 
         self.cur_sale_id = 0
         self.cur_item_id = 0
-        
-        try:
-            with open(self.sales_file, 'rb') as file:
-                self.sales = load(file)
-        except Exception:
-            self.sales = []
-            
-            with open(self.sales_file, 'wb') as file:
-                dump(self.sales, file)
-        
+
+        # Only load if autosave is enabled
+        if self.autosave:
+            try:
+                with open(self.sales_file, 'rb') as file:
+                    self.sales = load(file)
+            except Exception:
+                self.sales = []
+
+        # Recompute IDs only if we loaded something
         if self.sales:
             self.cur_sale_id = max(s.id for s in self.sales if s.id is not None)
 
@@ -39,6 +39,7 @@ class SaleDAO:
                 for item in sale.sale_items
             ]
             self.cur_item_id = max(all_items) if all_items else 0
+
 
     # Helper Methods
 
@@ -57,6 +58,7 @@ class SaleDAO:
 
     def new_sale(self, sale):
         self.sales.append(sale)
+        self.cur_sale_id + self.cur_sale_id + 1
         if self.autosave:
             self._save()
     

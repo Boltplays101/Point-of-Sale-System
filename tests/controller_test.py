@@ -322,6 +322,7 @@ class ControllerTest(TestCase):
 		self.assertTrue(self.controller.login("user", "123456"), "login correctly")
 
 		# inexistent sales lead to an empty sales list
+		print(self.controller.list_sales())
 		actual_sales_list = self.controller.list_sales()
 		self.assertEqual(0, len(actual_sales_list), "list of sales has size 0")
 

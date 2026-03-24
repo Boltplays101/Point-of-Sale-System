@@ -1,5 +1,6 @@
 # controller.py
 import hashlib
+from decimal import Decimal, ROUND_DOWN
 from datetime import *
 from pos.product import Product
 from pos.sale_line_item import SaleLineItem
@@ -110,6 +111,9 @@ class Controller:
 		hash_object = hashlib.sha256(encoded_password)
 		hex_dig = hash_object.hexdigest()
 		return hex_dig
+	
+	def trunc2(self, x: Decimal) -> Decimal:
+		return x.quantize(Decimal("0.00"), rounding=ROUND_DOWN)
 
 	#Product Functions
  
@@ -268,19 +272,19 @@ class Controller:
 	def print_sale_line_item(self, index):
 		if not self.check_login():
 			raise IllegalAccessException
-		if self.get_current_sale is None:
+		if self.get_current_sale() is None:
 			raise NoCurrentSaleException
 
 		if self.get_current_sale().get_number_sale_line_items() == 0:
 			return None # Why shouldn't this raise IllegalOperationException? There's nothing in controller_test() testing for this.
-		item = self.sale_line_items[index - 1]
+		item = self.search_sale_line_item(index)
 		product = self.search_product(item.upc)
 		if product is None:
 			return None
 		name = product.name
 		qty = f"{item.quantity:.2f}"
 		unit = f"{item.price:.2f}"
-		subtotal = f"{item.quantity * item.price:.2f}"
+		subtotal = f"{self.trunc2(item.quantity * item.price):.2f}"
 		line = f"{name:<30} - {qty:>6} x {unit:>6} - {subtotal:>6}\n"
 		return line
 	
@@ -296,13 +300,13 @@ class Controller:
 	def print_sale_line_items(self):
 		if not self.check_login():
 			raise IllegalAccessException
-		if self.get_current_sale is None:
+		if self.get_current_sale() is None:
 			raise NoCurrentSaleException
 
 		if self.get_current_sale().get_number_sale_line_items() == 0:
 			return None # Why shouldn't this raise IllegalOperationException? There's nothing in controller_test() testing for this.
 		output = ""
-		for line_code in range(1, len(self.sale_line_items) + 1):
+		for line_code in range(1, len(self.sale_dao.sale_line_items) + 1):
 			line = self.print_sale_line_item(line_code)
 			if line is not None:
 				output += line

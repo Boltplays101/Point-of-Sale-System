@@ -1,25 +1,87 @@
-# product.py
-class Product:
-    """ Inputs for the Product Class
-            id = the unique id of the product | string
-            name = name of product | string
-            price = price of product | float
-    """ 
-    def __init__(self, id, name, price):
-        self.id = id
-        self.name = name
-        self.price = price
-    
-    "Compares the id, name, and price of another product with this one"
-    def __eq__(self, other):
-        return (
-            isinstance(other, Product)
-            and self.id == other.id 
-            and self.name == other.name 
-            and self.price == other.price)
-    
-    def __repr__(self):
-        return f"Product(id={self.id!r}, name={self.name!r}, price={self.price!r})"
+import datetime
 
-    def __str__(self):
-        return f"{self.name} (ID: {self.id}) — ${self.price:.2f}"
+class Product():
+	"""
+	Represents a product available in the point-of-sale (POS) system.
+
+	A ``Product`` encapsulates identifying and pricing information
+	for an item that can be sold within a transaction. Products are
+	typically referenced by their Universal Product Code (UPC).
+
+	Attributes
+	----------
+	upc : str
+		Universal Product Code uniquely identifying the product.
+	description : str
+		Human-readable description of the product.
+	price : float
+		Unit price of the product.
+	"""
+
+	def __init__(self, upc, description, price):
+		"""
+		Initialize a new Product instance.
+
+		Parameters
+		----------
+		upc : str
+			Universal Product Code uniquely identifying the product.
+		description : str
+			Textual description of the product.
+		price : float
+			Unit price of the product.
+
+		Returns
+		-------
+		None
+		"""
+		self.upc = upc
+		self.description = description
+		self.price = price
+
+	def __eq__(self, other):
+		"""
+		Determine whether this product is equal to another product.
+
+		Parameters
+		----------
+		other : Product
+			Another product instance to compare against.
+
+		Returns
+		-------
+		bool
+			``True`` if UPC, description, and price are identical;
+			otherwise ``False``.
+		"""
+		return self.upc == other.upc and self.description == other.description and self.price == other.price
+
+	def __str__(self):
+		"""
+		Return a user-friendly string representation of the product.
+
+		Parameters
+		----------
+		None
+
+		Returns
+		-------
+		str
+			Formatted string containing UPC, description, and price.
+		"""
+		return str(self.upc) + "; " + self.description + "; " + str(self.price)
+
+	def __repr__(self):
+		"""
+		Return an unambiguous string representation for debugging.
+
+		Parameters
+		----------
+		None
+
+		Returns
+		-------
+		str
+			String representation suitable for debugging and recreation.
+		"""
+		return "Product(%r, %r, %r)" % (self.upc, self.description, self.price)

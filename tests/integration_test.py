@@ -314,6 +314,7 @@ class IntegrationTest(TestCase):
 		self.reset_persistence()
 
 		# listing products in a larger list
+		products_list = self.controller.list_products()
 		self.assertEqual(5, len(products_list), "list of products has size 5")
 		self.assertEqual(expected_product_1, products_list[0], "product 1 is the first in the list of products")
 		self.assertEqual(expected_product_2, products_list[1], "product 2 is the second in the list of products")

@@ -39,7 +39,6 @@ class ControllerTest(TestCase):
 		self.assertTrue(self.controller.login("ali", "@G00dPassw0rd"), "another user logging in")
 		self.assertTrue(self.controller.logout(), "can log out again")
 
-    ##### PRODUCT TESTS #####
 
 	def test_create_search_product(self):
 		# some products that will be created
@@ -272,7 +271,6 @@ class ControllerTest(TestCase):
 		self.assertEqual(expected_product_2, products_list[0], "product 2 is the first in the list of products")
 		self.assertEqual(expected_product_4, products_list[1], "product 4 is the second in the list of products")
 
-    ##### SALE TESTS #####
 
 	def test_search_sale(self):
 		# some sales that could be searched
@@ -297,7 +295,7 @@ class ControllerTest(TestCase):
 		# login
 		self.assertTrue(self.controller.login("user", "123456"), "login correctly")
 
-		# search an inexistent sale // WHY IS THIS NOT AN EXCEPTION???
+		# search an inexistent sale
 		self.assertIsNone(self.controller.search_sale(23), "searching inexistent sale returns None")
 
 		# search existing sales
@@ -322,7 +320,6 @@ class ControllerTest(TestCase):
 		self.assertTrue(self.controller.login("user", "123456"), "login correctly")
 
 		# inexistent sales lead to an empty sales list
-		print(self.controller.list_sales())
 		actual_sales_list = self.controller.list_sales()
 		self.assertEqual(0, len(actual_sales_list), "list of sales has size 0")
 
@@ -570,7 +567,7 @@ TOTAL SALE                                       -  42.40
 		# initiate first sale
 		self.controller.initiate_sale()
 
-		# cannot print sale receipt with no sale line items // WHY IS THIS NOT AN EXCEPTION???
+		# cannot print sale receipt with no sale line items
 		self.assertIsNone(self.controller.print_sale_receipt(), "cannot print sale receipt without adding at least one sale line item")
 
 		# finish first sale after adding one new line item

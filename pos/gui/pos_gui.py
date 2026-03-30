@@ -2,7 +2,7 @@ import sys
 from pos.configuration import Configuration
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QApplication, QMainWindow
-from PyQt6.QtWidgets import QWidget, QLabel, QLineEdit, QPushButton, QMessageBox
+from PyQt6.QtWidgets import QWidget, QLabel, QLineEdit, QPushButton, QMessageBox, QVBoxLayout
 from PyQt6.QtWidgets import QGridLayout
 from pos.controller import Controller
 from pos.exception.invalid_login_exception import InvalidLoginException
@@ -22,32 +22,35 @@ class PosGUI(QMainWindow):
         self.configuration.__class__.autosave = True
         # Continue here with your code!
         self.controller = Controller()
-        self.setWindowTitle("Login")
+        self.setWindowTitle("Main Menu")
+        self.setFixedSize(300, 200)
 
-        layout = QGridLayout()
+        central = QWidget()
+        self.setCentralWidget(central)
 
-        label_username = QLabel("Username")
-        self.text_username = QLineEdit()
-        label_password = QLabel("Password")
-        self.text_password = QLineEdit()
-        self.text_password.setEchoMode(QLineEdit.EchoMode.Password)
-        self.button_login = QPushButton("Login")
-        self.button_quit = QPushButton("Quit")
+        layout = QVBoxLayout()
+        layout.setAlignment(Qt.AlignmnetFlag.AlignCenter)
+        central.setLayout(layout)
 
-        layout.addWidget(label_username, 0, 0)
-        layout.addWidget(self.text_username, 0, 1)
-        layout.addWidget(label_password, 1, 0)
-        layout.addWidget(self.text_password, 1, 1)
-        layout.addWidget(self.button_login, 2, 0)
-        layout.addWidget(self.button_quit, 2, 1)
+        title = QLabel("POS")
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        title.setStyleSheet("font-size: 18px; font-weight: bold;")
+        layout.addWidget(title)
 
-        widget = QWidget()
-        widget.setLayout(layout)
-        self.setCentralWidget(widget)
+        login_btn = QPushButton("Login")
+        login_btn.setFixedWidth(150)
+        login_btn.clicked.connect(self.close)
+        layout.addWidget(login_btn)
 
+        quit_btn = QPushButton("Quit")
+        quit_btn.setFixedWidth(150)
+        quit_btn.clicked.connect(self.close)
+        layout.addWidget(quit_btn)
+
+        self.setLayout(layout)
+       
         # connect the buttons' clicked signals to the slots below
-        self.button_login.clicked.connect(self.login_button_clicked)
-        self.button_quit.clicked.connect(self.quit_button_clicked)
+        
 
     def login_button_clicked(self):
         ''' 'handles controller login '''

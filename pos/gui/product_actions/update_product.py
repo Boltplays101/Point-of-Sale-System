@@ -7,19 +7,19 @@ from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdi
 #Import Exceptions
 from pos.exception.illegal_operation_exception import IllegalOperationException
 
-class ChangeProduct(QWidget):
+class UpdateProduct(QWidget):
     def __init__(self, menu):
         super().__init__()
         self.menu = menu
         self.controller = menu.dashboard.main_menu.controller
 
-        self.setWindowTitle("Change Product")
+        self.setWindowTitle("Update Product")
         self.setFixedSize(400, 300)
 
         layout = QVBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        label = QLabel("Change Product")
+        label = QLabel("Update Product")
         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         label.setStyleSheet("font-size: 18px; font-weight: bold;")
         layout.addWidget(label)
@@ -61,7 +61,7 @@ class ChangeProduct(QWidget):
 
         layout.addLayout(search_layout)
 
-        btn_change = QPushButton("Change")
+        btn_change = QPushButton("Update")
         btn_change.clicked.connect(self.change_button_clicked)
 
         btn_cancel = QPushButton("Cancel")
@@ -77,45 +77,44 @@ class ChangeProduct(QWidget):
         self.setLayout(layout)
 
     def change_button_clicked(self):
-        new_key_present = False
-        new_description_present = False
-        new_price_present = False
+        current_key_text = self.search_code.text()
+        try:
+            current_key = int(current_key_text)
+        except ValueError:
+            QMessageBox.warning(self, "Invalid Code", "Please enter a valid numeric code.")
+            return
 
         key_text = self.text_code.text()
-        check_key_text = key_text.strip()
-        if not check_key_text:
-            pass
-        else:
-            try:
-                key = int(key_text)
-                new_key_present = True
-            except ValueError:
-                QMessageBox.warning(self, "Invalid Code", "Please enter a valid numeric code.")
-                return
+        try:
+            key = int(key_text)
+        except ValueError:
+            QMessageBox.warning(self, "Invalid Code", "Please enter a valid numeric code.")
+            return
         
         description = self.text_description.text()
-        check_description = description.strip()
-        if not check_description:
-            pass
-        else:
-            new_description_present = True
 
         price_text = self.text_price.text()
-        check_price_text = price_text.strip()
-        if not check_price_text:
-            pass
-        else:
-            try:
-                price = float(price_text)
-                new_price_present = True
-            except ValueError:
-                QMessageBox.warning(self, "Invalid Price", "Please enter a valid numeric code.")
-                return
+        try:
+            price = float(price_text)
+        except ValueError:
+            QMessageBox.warning(self, "Invalid Price", "Please enter a valid numeric code.")
+            return
             
-        #Add checks for whether any combination is present
+        confirm = QMessageBox.question(
+            self,
+            "Confirm Update",
+            f"Are you sure you want to update product {current_key}?\n\n"
+            f"New UPC: {key}\n"
+            f"New Description: {description}\n"
+            f"New Price: {price}",
+            QMessageBox.Yes | QMessageBox.No,
+            QMessageBox.No
+        )
+        if confirm != QMessageBox.Yes:
+            return
 
         try:
-            self.controller.create_product(key, description, price)
+            self.controller.update_product(current_key, key, description, price)
         except IllegalOperationException:
             QMessageBox.warning(self, "Invalid UPC", "Cannot have two products with the same UPC")
             return
@@ -128,6 +127,8 @@ class ChangeProduct(QWidget):
         self.menu.show()
 
     def search_button_clicked(self):
+        
+
         key_text = self.search_code.text()
         try:
             key = int(key_text)

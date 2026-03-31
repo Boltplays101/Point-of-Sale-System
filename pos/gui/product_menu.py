@@ -1,13 +1,19 @@
 #Import PyQt6
 import sys
 from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  QMessageBox)
+from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  QMessageBox, QMenu)
+
+#Import files
+from pos.gui.product_actions.add_product import AddProduct
 
 class ProductMenu(QWidget):
-    def __init__(self):
+    def __init__(self, dashboard):
         super().__init__()
-        self.setWindowTitle("Product Meny")
-        self.setFixedSize(300, 200)
+        self.dashboard = dashboard
+        self.controller = dashboard.main_menu.controller
+
+        self.setWindowTitle("Product Menu")
+        self.setFixedSize(500, 300)
 
         layout = QVBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -17,4 +23,66 @@ class ProductMenu(QWidget):
         label.setStyleSheet("font-size: 18px; font-weight: bold;")
         layout.addWidget(label)
 
+        #Add Product Button
+        add_btn = QPushButton("Add new Product")
+        add_btn.clicked.connect(self.add_button_clicked)
+        layout.addWidget(add_btn)
+
+        #Search Product Button
+        search_btn = QPushButton("Search Products by UPC")
+        search_btn.clicked.connect(self.search_button_clicked)
+        layout.addWidget(search_btn)
+
+        #Retrieve Product Button
+        retrieve_btn = QPushButton("Retrieve Product by Text")
+        retrieve_btn.clicked.connect(self.retrieve_button_clicked)
+        layout.addWidget(retrieve_btn)
+
+        #Change Product Button
+        change_btn = QPushButton("Change Product Data")
+        change_btn.clicked.connect(self.change_button_clicked)
+        layout.addWidget(change_btn)
+
+        #Remove Product Button
+        remove_btn = QPushButton("Remove Product")
+        remove_btn.clicked.connect(self.remove_button_clicked)
+        layout.addWidget(remove_btn)
+
+        #List Products Button
+        list_btn = QPushButton("List all Products")
+        list_btn.clicked.connect(self.list_button_clicked)
+        layout.addWidget(list_btn)
+
+        #Return Product Button
+        return_btn = QPushButton("Return to Main Menu")
+        return_btn.clicked.connect(self.return_button_clicked)
+        layout.addWidget(return_btn)
+
         self.setLayout(layout)
+
+        #Refrences
+        self.add_menu = None
+
+    def add_button_clicked(self):
+        if self.add_menu is None:
+            self.add_menu = AddProduct(self)
+        self.hide()
+        self.add_menu.show()
+
+    def search_button_clicked(self):
+        pass
+
+    def retrieve_button_clicked(self):
+        pass
+
+    def change_button_clicked(self):
+        pass
+
+    def remove_button_clicked(self):
+        pass
+
+    def list_button_clicked(self):
+        pass
+
+    def return_button_clicked(self):
+        pass

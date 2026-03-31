@@ -46,13 +46,11 @@ class PosGUI(QMainWindow):
 
         # Login button
         login_btn = QPushButton("Login")
-        login_btn.setFixedWidth(180)
         login_btn.clicked.connect(self.login_button_clicked)
         layout.addWidget(login_btn)
 
         # Quit button
         quit_btn = QPushButton("Quit")
-        quit_btn.setFixedWidth(180)
         quit_btn.clicked.connect(self.close)
         layout.addWidget(quit_btn)
 

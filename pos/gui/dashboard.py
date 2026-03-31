@@ -46,7 +46,7 @@ class DashboardWindow(QWidget):
 
     def product_button_clicked(self):
         if self.product_menu is None:
-            self.product_menu = ProductMenu()
+            self.product_menu = ProductMenu(self)
         self.hide()
         self.product_menu.show()
 

@@ -8,6 +8,7 @@ from pos.gui.product_actions.add_product import AddProduct
 from pos.gui.product_actions.search_product import SearchProduct
 from pos.gui.product_actions.retrieve_product import RetrieveProduct
 from pos.gui.product_actions.update_product import UpdateProduct
+from pos.gui.product_actions.remove_product import RemoveProduct
 
 class ProductMenu(QWidget):
     def __init__(self, dashboard):
@@ -67,6 +68,7 @@ class ProductMenu(QWidget):
         self.search_menu = None
         self.retrieve_menu = None
         self.update_menu = None
+        self.remove_menu = None
 
     def add_button_clicked(self):
         if self.add_menu is None:
@@ -93,7 +95,10 @@ class ProductMenu(QWidget):
         self.update_menu.show()
 
     def remove_button_clicked(self):
-        pass
+        if self.remove_menu is None:
+            self.remove_menu = RemoveProduct(self)
+        self.hide()
+        self.remove_menu.show()
 
     def list_button_clicked(self):
         pass

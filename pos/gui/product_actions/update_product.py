@@ -127,8 +127,6 @@ class UpdateProduct(QWidget):
         self.menu.show()
 
     def search_button_clicked(self):
-        
-
         key_text = self.search_code.text()
         try:
             key = int(key_text)

@@ -1,11 +1,14 @@
 #Import PyQt6
 import sys
 from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  QMessageBox)
+from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  QMessageBox)
 
 #Import Exceptions
 from pos.exception.invalid_login_exception import InvalidLoginException
 from pos.exception.duplicate_login_exception import DuplicateLoginException
+
+#Import Files
+from pos.gui.dashboard import DashboardWindow
 
 class LoginWindow(QWidget):
     def __init__(self, main_menu):
@@ -20,7 +23,6 @@ class LoginWindow(QWidget):
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         #Title
-
         title = QLabel("Login")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         title.setStyleSheet("font-size: 18px; font-weight: bold;")
@@ -32,7 +34,6 @@ class LoginWindow(QWidget):
         layout.addWidget(self.username)
 
         #Password
-
         self.password = QLineEdit()
         self.password.setPlaceholderText("Password")
         self.password.setEchoMode(QLineEdit.EchoMode.Password)
@@ -44,12 +45,14 @@ class LoginWindow(QWidget):
         layout.addWidget(login_btn)
 
         #Cancel Button
-
         cancel_btn = QPushButton("Cancel")
         cancel_btn.clicked.connect(self.cancel_login)
         layout.addWidget(cancel_btn)
 
         self.setLayout(layout)
+
+        #Reference
+        self.dashboard = None
 
     def submit_login(self):
         username = self.username.text()
@@ -57,7 +60,9 @@ class LoginWindow(QWidget):
 
         try:
             self.controller.login(username, password)
-            QMessageBox.information(self, "Login Successful", "You have logged in successfully")
+            self.dashboard = DashboardWindow()   # keep a reference
+            self.dashboard.show()
+            self.close()
         except DuplicateLoginException:
             QMessageBox.warning(self, "Already logged in")
         except InvalidLoginException:

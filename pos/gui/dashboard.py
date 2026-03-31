@@ -5,6 +5,7 @@ from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdi
 
 #Import Files
 from pos.gui.product_menu import ProductMenu
+from pos.gui.sale_menu import SaleMenu
 
 class DashboardWindow(QWidget):
     def __init__(self, main_menu):
@@ -23,9 +24,14 @@ class DashboardWindow(QWidget):
         layout.addWidget(label)
 
         #Open Product Menu
-        prodcut_btn = QPushButton("Product Menu")
-        prodcut_btn.clicked.connect(self.product_button_clicked)
-        layout.addWidget(prodcut_btn)
+        product_btn = QPushButton("Product Menu")
+        product_btn.clicked.connect(self.product_button_clicked)
+        layout.addWidget(product_btn)
+
+        #Open Sale Menu
+        sale_btn = QPushButton("Sale Menu")
+        sale_btn.clicked.connect(self.sale_button_clicked)
+        layout.addWidget(sale_btn)
 
         #Logout
         logout_btn = QPushButton("Logout")
@@ -34,13 +40,21 @@ class DashboardWindow(QWidget):
 
         self.setLayout(layout)
 
+        #Refrences
         self.product_menu = None
+        self.sale_menu = None
 
     def product_button_clicked(self):
         if self.product_menu is None:
-            self.product_window = ProductMenu()
+            self.product_menu = ProductMenu()
         self.hide()
-        self.product_window.show()
+        self.product_menu.show()
+
+    def sale_button_clicked(self):
+        if self.sale_menu is None:
+            self.sale_menu = SaleMenu()
+        self.hide()
+        self.sale_menu.show()
 
     def logout(self):
         self.main_menu.controller.logout()

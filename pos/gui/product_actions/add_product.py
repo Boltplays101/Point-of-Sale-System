@@ -62,8 +62,10 @@ class AddProduct(QWidget):
             QMessageBox.warning(self, "Invalid Code", "Please enter a valid numeric code.")
             return
         description = self.text_description.text()
-        if description is None:
+        check_description = description.strip()
+        if not check_description:
             QMessageBox.warning(self, "Invalid Description", "Please enter text for description.")
+            return
         price_text = self.text_price.text()
         try:
             price = float(price_text)

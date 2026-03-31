@@ -5,6 +5,7 @@ from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdi
 
 #Import files
 from pos.gui.product_actions.add_product import AddProduct
+from pos.gui.product_actions.search_product import SearchProduct
 
 class ProductMenu(QWidget):
     def __init__(self, dashboard):
@@ -61,6 +62,7 @@ class ProductMenu(QWidget):
 
         #Refrences
         self.add_menu = None
+        self.search_menu = None
 
     def add_button_clicked(self):
         if self.add_menu is None:
@@ -69,7 +71,10 @@ class ProductMenu(QWidget):
         self.add_menu.show()
 
     def search_button_clicked(self):
-        pass
+        if self.search_menu is None:
+            self.search_menu = SearchProduct(self)
+        self.hide()
+        self.search_menu.show()
 
     def retrieve_button_clicked(self):
         pass

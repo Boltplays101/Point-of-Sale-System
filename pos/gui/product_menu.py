@@ -7,6 +7,7 @@ from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdi
 from pos.gui.product_actions.add_product import AddProduct
 from pos.gui.product_actions.search_product import SearchProduct
 from pos.gui.product_actions.retrieve_product import RetrieveProduct
+from pos.gui.product_actions.change_product import ChangeProduct
 
 class ProductMenu(QWidget):
     def __init__(self, dashboard):
@@ -65,6 +66,7 @@ class ProductMenu(QWidget):
         self.add_menu = None
         self.search_menu = None
         self.retrieve_menu = None
+        self.change_menu = None
 
     def add_button_clicked(self):
         if self.add_menu is None:
@@ -85,7 +87,10 @@ class ProductMenu(QWidget):
         self.retrieve_menu.show()
 
     def change_button_clicked(self):
-        pass
+        if self.change_menu is None:
+            self.change_menu = ChangeProduct(self)
+        self.hide()
+        self.change_menu.show()
 
     def remove_button_clicked(self):
         pass

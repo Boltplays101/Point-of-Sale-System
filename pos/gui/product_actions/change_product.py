@@ -49,12 +49,12 @@ class ChangeProduct(QWidget):
         self.btn_search = QPushButton("Search")
         self.btn_search.clicked.connect(self.search_button_clicked)
 
-        buttons_layout = QHBoxLayout()
-        buttons_layout.addWidget(self.search_code)
-        buttons_layout.addSpacing(15)
-        buttons_layout.addWidget(self.btn_search)
+        search_layout = QHBoxLayout()
+        search_layout.addWidget(self.search_code)
+        search_layout.addSpacing(15)
+        search_layout.addWidget(self.btn_search)
 
-        layout.addLayout(buttons_layout)
+        layout.addLayout(search_layout)
 
         btn_change = QPushButton("Change")
         btn_change.clicked.connect(self.change_button_clicked)
@@ -66,6 +66,8 @@ class ChangeProduct(QWidget):
         buttons_layout.addWidget(btn_change)
         buttons_layout.addSpacing(15)
         buttons_layout.addWidget(btn_cancel)
+
+        layout.addLayout(buttons_layout)
 
         self.setLayout(layout)
 

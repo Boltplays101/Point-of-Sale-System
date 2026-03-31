@@ -13,13 +13,13 @@ class ChangeProduct(QWidget):
         self.menu = menu
         self.controller = menu.dashboard.main_menu.controller
 
-        self.setWindowTitle("Add Product")
-        self.setFixedSize(300, 250)
+        self.setWindowTitle("Change Product")
+        self.setFixedSize(400, 300)
 
         layout = QVBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        label = QLabel("Add Product")
+        label = QLabel("Change Product")
         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         label.setStyleSheet("font-size: 18px; font-weight: bold;")
         layout.addWidget(label)
@@ -49,10 +49,15 @@ class ChangeProduct(QWidget):
         self.btn_search = QPushButton("Search")
         self.btn_search.clicked.connect(self.search_button_clicked)
 
+        btn_clear = QPushButton("Clear")
+        btn_clear.clicked.connect(self.clear_button_clicked)
+
         search_layout = QHBoxLayout()
         search_layout.addWidget(self.search_code)
-        search_layout.addSpacing(15)
+        search_layout.addSpacing(5)
         search_layout.addWidget(self.btn_search)
+        search_layout.addSpacing(5)
+        search_layout.addWidget(btn_clear)
 
         layout.addLayout(search_layout)
 
@@ -72,23 +77,43 @@ class ChangeProduct(QWidget):
         self.setLayout(layout)
 
     def change_button_clicked(self):
+        new_key_present = False
+        new_description_present = False
+        new_price_present = False
+
         key_text = self.text_code.text()
-        try:
-            key = int(key_text)
-        except ValueError:
-            QMessageBox.warning(self, "Invalid Code", "Please enter a valid numeric code.")
-            return
+        check_key_text = key_text.strip()
+        if not check_key_text:
+            pass
+        else:
+            try:
+                key = int(key_text)
+                new_key_present = True
+            except ValueError:
+                QMessageBox.warning(self, "Invalid Code", "Please enter a valid numeric code.")
+                return
+        
         description = self.text_description.text()
         check_description = description.strip()
         if not check_description:
-            QMessageBox.warning(self, "Invalid Description", "Please enter text for description.")
-            return
+            pass
+        else:
+            new_description_present = True
+
         price_text = self.text_price.text()
-        try:
-            price = float(price_text)
-        except ValueError:
-            QMessageBox.warning(self, "Invalid Price", "Please enter a valid numeric code.")
-            return
+        check_price_text = price_text.strip()
+        if not check_price_text:
+            pass
+        else:
+            try:
+                price = float(price_text)
+                new_price_present = True
+            except ValueError:
+                QMessageBox.warning(self, "Invalid Price", "Please enter a valid numeric code.")
+                return
+            
+        #Add checks for whether any combination is present
+
         try:
             self.controller.create_product(key, description, price)
         except IllegalOperationException:
@@ -119,6 +144,10 @@ class ChangeProduct(QWidget):
 
             # Disable search until Clear is pressed
             self.btn_search.setEnabled(False)
+
+            self.text_code.setEnabled(True)
+            self.text_description.setEnabled(True)
+            self.text_price.setEnabled(True)
 
         else:
             QMessageBox.warning(self, "Not Found", f"No product found with code {key}.")

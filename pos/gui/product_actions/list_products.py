@@ -23,6 +23,17 @@ class ListProducts(QWidget):
         self.list_widget = QListWidget()
         layout.addWidget(self.list_widget)
 
+        products = self.controller.list_products()
+        print_list = []
+        for p in products:
+                text = ""    
+                text = (str(p.upc))
+                text = text + "; " + (p.description)
+                text = text + "; " + (str(p.price))
+                print_list.append(text)
+        
+        self.list_widget.addItems(print_list)
+
         btn_cancel = QPushButton("Cancel")
         btn_cancel.clicked.connect(self.cancel_button_clicked)
         layout.addWidget(btn_cancel)

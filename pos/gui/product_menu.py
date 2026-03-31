@@ -10,7 +10,6 @@ class ProductMenu(QWidget):
     def __init__(self, dashboard):
         super().__init__()
         self.dashboard = dashboard
-        self.controller = dashboard.main_menu.controller
 
         self.setWindowTitle("Product Menu")
         self.setFixedSize(500, 300)

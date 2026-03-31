@@ -4,10 +4,14 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  
                              QMessageBox, QMenu, QHBoxLayout)
 
+#Import Exceptions
+from pos.exception.illegal_operation_exception import IllegalOperationException
+
 class AddProduct(QWidget):
     def __init__(self, menu):
         super().__init__()
         self.menu = menu
+        self.controller = menu.dashboard.main_menu.controller
 
         self.setWindowTitle("Add Product")
         self.setFixedSize(300, 250)
@@ -51,7 +55,33 @@ class AddProduct(QWidget):
         self.setLayout(layout)
 
     def add_button_clicked(self):
-        pass
+        key_text = self.text_code.text()
+        try:
+            key = int(key_text)
+        except ValueError:
+            QMessageBox.warning(self, "Invalid Code", "Please enter a valid numeric code.")
+            return
+        description = self.text_description.text()
+        if description is None:
+            QMessageBox.warning(self, "Invalid Description", "Please enter text for description.")
+        price_text = self.text_price.text()
+        try:
+            price = float(price_text)
+        except ValueError:
+            QMessageBox.warning(self, "Invalid Price", "Please enter a valid numeric code.")
+            return
+        try:
+            self.controller.create_product(key, description, price)
+        except IllegalOperationException:
+            QMessageBox.warning(self, "Invalid UPC", "Cannot have two products with the same UPC")
+            return
+
+        self.text_code.clear()
+        self.text_description.clear()
+        self.text_price.clear()
+
+        self.close()
+        self.menu.show()
 
     def cancel_button_clicked(self):
         self.close()

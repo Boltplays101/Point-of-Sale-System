@@ -1,2 +1,4 @@
 {"__type__": "Product", "upc": "123", "description": "Chocolate", "price": 1.99}
 {"__type__": "Product", "upc": "1", "description": "2", "price": 3.0}
+{"__type__": "Product", "upc": 123, "description": "Chocolate", "price": 1.99}
+{"__type__": "Product", "upc": 234, "description": "Candy", "price": 2.5}

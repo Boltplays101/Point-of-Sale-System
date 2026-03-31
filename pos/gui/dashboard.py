@@ -7,8 +7,10 @@ from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdi
 from pos.gui.product_menu import ProductMenu
 
 class DashboardWindow(QWidget):
-    def __init__(self):
+    def __init__(self, main_menu):
         super().__init__()
+        self.main_menu = main_menu
+
         self.setWindowTitle("Dashboard")
         self.setFixedSize(300, 200)
 
@@ -25,6 +27,11 @@ class DashboardWindow(QWidget):
         prodcut_btn.clicked.connect(self.product_button_clicked)
         layout.addWidget(prodcut_btn)
 
+        #Logout
+        logout_btn = QPushButton("Logout")
+        logout_btn.clicked.connect(self.logout)
+        layout.addWidget(logout_btn)
+
         self.setLayout(layout)
 
         self.product_menu = None
@@ -34,3 +41,8 @@ class DashboardWindow(QWidget):
             self.product_window = ProductMenu()
         self.hide()
         self.product_window.show()
+
+    def logout(self):
+        self.main_menu.controller.logout()
+        self.close()
+        self.main_menu.show()

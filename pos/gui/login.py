@@ -60,7 +60,7 @@ class LoginWindow(QWidget):
 
         try:
             self.controller.login(username, password)
-            self.dashboard = DashboardWindow()   # keep a reference
+            self.dashboard = DashboardWindow(self.main_menu)   # keep a reference
             self.dashboard.show()
             self.close()
         except DuplicateLoginException:

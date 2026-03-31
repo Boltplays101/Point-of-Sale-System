@@ -107,10 +107,10 @@ class UpdateProduct(QWidget):
             f"New UPC: {key}\n"
             f"New Description: {description}\n"
             f"New Price: {price}",
-            QMessageBox.Yes | QMessageBox.No,
-            QMessageBox.No
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
         )
-        if confirm != QMessageBox.Yes:
+        if confirm != QMessageBox.StandardButton.Yes:
             return
 
         try:

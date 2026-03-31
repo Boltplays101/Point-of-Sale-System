@@ -1,5 +1,5 @@
 {"__type__": "Product", "upc": "1", "description": "2", "price": 3.0}
-{"__type__": "Product", "upc": 123, "description": "Potato", "price": 1.99}
+{"__type__": "Product", "upc": 123, "description": "Toaster", "price": 1.99}
 {"__type__": "Product", "upc": 234, "description": "Bike", "price": 199.99}
 {"__type__": "Product", "upc": "12", "description": "a", "price": 1.0}
 {"__type__": "Product", "upc": "13", "description": "ab", "price": 2.0}

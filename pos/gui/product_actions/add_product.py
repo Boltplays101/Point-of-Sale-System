@@ -13,13 +13,13 @@ class AddProduct(QWidget):
         self.menu = menu
         self.controller = menu.dashboard.main_menu.controller
 
-        self.setWindowTitle("Add Product")
-        self.setFixedSize(300, 250)
+        self.setWindowTitle("Change Product")
+        self.setFixedSize(400, 300)
 
         layout = QVBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        label = QLabel("Add Product")
+        label = QLabel("Change Product")
         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         label.setStyleSheet("font-size: 18px; font-weight: bold;")
         layout.addWidget(label)

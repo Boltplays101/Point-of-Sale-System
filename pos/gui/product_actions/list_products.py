@@ -1,8 +1,9 @@
 #Import PyQt6
 import sys
 from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QStandardItemModel, QStandardItem
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  
-                             QMessageBox, QMenu, QHBoxLayout, QListWidget)
+                             QMessageBox, QMenu, QHBoxLayout, QTableView, QHeaderView)
 
 class ListProducts(QWidget):
     def __init__(self, menu):
@@ -11,6 +12,7 @@ class ListProducts(QWidget):
         self.controller = menu.dashboard.main_menu.controller
 
         self.setWindowTitle("Retrieve Product Menu")
+        self.setFixedSize(400, 300)
 
         layout = QVBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -20,19 +22,26 @@ class ListProducts(QWidget):
         label.setStyleSheet("font-size: 18px; font-weight: bold;")
         layout.addWidget(label)
 
-        self.list_widget = QListWidget()
-        layout.addWidget(self.list_widget)
+        self.table = QTableView()
+        layout.addWidget(self.table)
+
+        model = QStandardItemModel()
+        model.setHorizontalHeaderLabels(["UPC", "Description", "Price"])
 
         products = self.controller.list_products()
-        print_list = []
         for p in products:
-                text = ""    
-                text = (str(p.upc))
-                text = text + "; " + (p.description)
-                text = text + "; " + (str(p.price))
-                print_list.append(text)
+                row = [
+                    QStandardItem(str(p.upc)),
+                    QStandardItem(p.description),
+                    QStandardItem(str(p.price))
+                ]
+                model.appendRow(row)
         
-        self.list_widget.addItems(print_list)
+        self.table.setModel(model)
+        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.table.resizeColumnsToContents()
+        self.table.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
+        self.table.setEditTriggers(QTableView.EditTrigger.NoEditTriggers)
 
         btn_cancel = QPushButton("Close")
         btn_cancel.clicked.connect(self.cancel_button_clicked)
@@ -41,6 +50,5 @@ class ListProducts(QWidget):
         self.setLayout(layout)
 
     def cancel_button_clicked(self):
-        self.list_widget.clear()
         self.close()
         self.menu.show()

@@ -13,7 +13,7 @@ class SaleMenu(QWidget):
         self.dashboard = dashboard
         
         self.setWindowTitle("Product Menu")
-        self.setFixedSize(500, 300)
+        self.setFixedSize(300, 200)
 
         layout = QVBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -39,16 +39,22 @@ class SaleMenu(QWidget):
         layout.addWidget(return_btn)
 
         self.setLayout(layout)
-        
+
+        #refrences
+        self.sale_line_menu = None
+        self.search_sales_menu = None
+
     def intiate_button_clicked(self):
-        self.sale_line = SaleLine(self)
+        if self.sale_line_menu is None:
+            self.sale_line_menu = SaleLine(self)
         self.hide()
-        self.sale_line.show()
+        self.sale_line_menu.show()
         
     def search_button_clicked(self):
-        self.search_sales = SearchSales(self)
+        if self.search_sales_menu is None:
+            self.search_sales_menu = SearchSales(self)
         self.hide()
-        self.search_sales.show()
+        self.search_sales_menu.show()
         
     def return_button_clicked(self):
         self.hide()

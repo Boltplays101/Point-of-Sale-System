@@ -114,7 +114,7 @@ class UpdateProduct(QWidget):
             return
 
         try:
-            self.controller.update_product(current_key, key, description, price)
+            self.controller.update_product(current_key_text, key_text, description, price)
         except IllegalOperationException:
             QMessageBox.warning(self, "Invalid UPC", "Cannot have two products with the same UPC")
             return

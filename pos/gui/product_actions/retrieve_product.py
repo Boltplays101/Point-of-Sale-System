@@ -71,7 +71,7 @@ class RetrieveProduct(QWidget):
             self.btn_search.setEnabled(False)
 
         else:
-            QMessageBox.warning(self, "Not Found", f"No product found with code {search_text}.")
+            QMessageBox.warning(self, "Not Found", f"No product found with text {search_text}.")
             self.clear_button_clicked()
 
     def clear_button_clicked(self):

@@ -110,8 +110,6 @@ class SaleLine(QWidget):
         except:
             QMessageBox.warning(self, "Error", "Cannot finish sale, cancel and retry?")
             return
-        #self.menu.finish_sale_when_sale_line_open(receipt)
-        #self.close()
         self.quantity_text.setDisabled(True)
         self.upc_text.setDisabled(True)
         self.recent_text.setDisabled(True)

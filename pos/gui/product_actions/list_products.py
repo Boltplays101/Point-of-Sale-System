@@ -11,13 +11,13 @@ class ListProducts(QWidget):
         self.menu = menu
         self.controller = menu.dashboard.main_menu.controller
 
-        self.setWindowTitle("Retrieve Product Menu")
+        self.setWindowTitle("List Product Menu")
         self.setFixedSize(400, 300)
 
         layout = QVBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        label = QLabel("Retrieve Product Menu")
+        label = QLabel("List of Products")
         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         label.setStyleSheet("font-size: 18px; font-weight: bold;")
         layout.addWidget(label)

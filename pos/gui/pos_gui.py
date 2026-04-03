@@ -39,7 +39,7 @@ class PosGUI(QMainWindow):
         central.setLayout(layout)
 
         # Title
-        title = QLabel("Welcome to the System")
+        title = QLabel("Point of Sale System")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         title.setStyleSheet("font-size: 20px; font-weight: bold;")
         layout.addWidget(title)

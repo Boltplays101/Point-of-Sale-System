@@ -1,7 +1,7 @@
 import sys
 from PyQt6.QtCore import Qt, QAbstractTableModel
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  
-                             QMessageBox, QMenu, QHBoxLayout, QListWidget)
+                             QMessageBox, QMenu, QHBoxLayout, QListWidget, QPlainTextEdit)
 from pos.controller import Controller
 from pos.sale import Sale
 
@@ -69,13 +69,13 @@ class SearchSales(QWidget):
         btn_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
         # Return Button
-        return_btn = QPushButton("Back To Sale Line")
+        return_btn = QPushButton("Back To Sale Menu")
         return_btn.clicked.connect(self.return_clicked)
         btn_layout.addWidget(return_btn)
         btn_layout.addSpacing(25)
         
         # Search Button
-        search_btn = QPushButton("Search!")
+        search_btn = QPushButton("Search")
         search_btn.clicked.connect(self.search_clicked)
         btn_layout.addWidget(search_btn)
         middle_layout.addLayout(btn_layout)

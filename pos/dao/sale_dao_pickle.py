@@ -36,7 +36,7 @@ class SaleDAOPickle(SaleDAO):
 				
 		return sale
 
-	def list_sales(self):
+	def list_sales(self) -> list[Sale]:
  		# list existing sales
 		sales_list = []
 		for key in self.sales:

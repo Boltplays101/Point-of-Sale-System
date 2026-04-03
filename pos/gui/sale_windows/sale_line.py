@@ -10,65 +10,79 @@ class SaleLine(QWidget):
         self.controller:Controller = menu.dashboard.main_menu.controller
         
         self.setWindowTitle("Sale Line")
-        self.setFixedSize(800, 400)
+        self.setFixedSize(900, 400)
         
-        outer_layout = QHBoxLayout()
-        outer_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        
-        layout = QVBoxLayout()
+        layout = QHBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        
+        # Left Layout
+        left_layout = QVBoxLayout()
+        left_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
         # Title
         label = QLabel("Sale Line")
         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         label.setStyleSheet("font-size: 18px; font-weight: bold;")
-        layout.addWidget(label)
+        left_layout.addWidget(label)
         
         # Quantity
         quantity_label = QLabel("Quantity")
-        layout.addWidget(quantity_label)
+        left_layout.addWidget(quantity_label)
         self.quantity_text = QLineEdit()
-        layout.addWidget(self.quantity_text)
+        left_layout.addWidget(self.quantity_text)
         
         # UPC
         upc_label = QLabel("Product Code")
-        layout.addWidget(upc_label)
+        left_layout.addWidget(upc_label)
         self.upc_text = QLineEdit()
-        layout.addWidget(self.upc_text)
+        left_layout.addWidget(self.upc_text)
         
-        ## Most Recent Item
+        # Most Recent Item
         recent_label = QLabel("Last Added Item:")
-        layout.addWidget(recent_label)
+        left_layout.addWidget(recent_label)
         self.recent_text = QLineEdit()
         self.recent_text.setReadOnly(True)
-        layout.addWidget(self.recent_text)
+        left_layout.addWidget(self.recent_text)
 
         # Button Group
         btn_layout = QHBoxLayout()
         
-        ## Cancel Button
-        cancel_btn = QPushButton("Cancel Sale")
-        cancel_btn.clicked.connect(self.cancel_clicked)
-        btn_layout.addWidget(cancel_btn)
+        # Cancel Button
+        self.cancel_btn = QPushButton("Cancel Sale")
+        self.cancel_btn.clicked.connect(self.cancel_clicked)
+        btn_layout.addWidget(self.cancel_btn)
         btn_layout.addSpacing(20)
         
-        ## Add Button
-        add_btn = QPushButton("Add Sale")
-        add_btn.clicked.connect(self.add_clicked)
-        btn_layout.addWidget(add_btn)
+        # Add Button
+        self.add_btn = QPushButton("Add Sale")
+        self.add_btn.clicked.connect(self.add_clicked)
+        btn_layout.addWidget(self.add_btn)
         btn_layout.addSpacing(20)
         
-        ## Finish Button
-        finish_btn = QPushButton("Finish Sale")
-        finish_btn.clicked.connect(self.finish_clicked)
-        btn_layout.addWidget(finish_btn)
+        # Finish Button
+        self.finish_btn = QPushButton("Finish Sale")
+        self.finish_btn.clicked.connect(self.finish_clicked)
+        btn_layout.addWidget(self.finish_btn)
+        
+        # Right Layout
+        right_layout = QVBoxLayout()
+        right_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
         # Finish Widget
         self.finish_text = QPlainTextEdit()
+        self.finish_text.setReadOnly(True)
+        right_layout.addWidget(self.finish_text)
         
+        # Complete Button
+        self.complete_btn = QPushButton("Back To Sale Menu")
+        self.complete_btn.clicked.connect(self.complete_clicked)
+        self.complete_btn.setDisabled(True)
+        right_layout.addWidget(self.complete_btn)
         
         # Collapse Layouts
-        layout.addLayout(btn_layout)
+        left_layout.addLayout(btn_layout)
+        layout.addLayout(left_layout)
+        layout.addLayout(right_layout)
         self.setLayout(layout)
         
         try: self.controller.initiate_sale()
@@ -81,7 +95,9 @@ class SaleLine(QWidget):
         self.menu.show()
         
     def add_clicked(self):
-        try: self.controller.add_new_sale_line_item(float(self.quantity_text.text()), str(self.upc_text.text()))
+        try:
+            self.controller.add_new_sale_line_item(float(self.quantity_text.text()), str(self.upc_text.text()))
+            self.finish_text.setPlainText(self.controller.print_sale_receipt())
         except:
             QMessageBox.warning(self, "Error", "Cannot add item.")
             return
@@ -89,13 +105,24 @@ class SaleLine(QWidget):
         
     def finish_clicked(self):
         try:
-            receipt = self.controller.print_sale_receipt()
-            self.controller.finish_current_sale()
+            final_sale = self.controller.finish_current_sale()
+            self.finish_text.setPlainText(final_sale.get_sale_receipt())
         except:
             QMessageBox.warning(self, "Error", "Cannot finish sale, cancel and retry?")
             return
-        self.menu.finish_sale_when_sale_line_open(receipt)
+        #self.menu.finish_sale_when_sale_line_open(receipt)
+        #self.close()
+        self.quantity_text.setDisabled(True)
+        self.upc_text.setDisabled(True)
+        self.recent_text.setDisabled(True)
+        self.cancel_btn.setDisabled(True)
+        self.add_btn.setDisabled(True)
+        self.finish_btn.setDisabled(True)
+        self.complete_btn.setEnabled(True)
+        
+    def complete_clicked(self):
         self.close()
+        self.menu.show()
         
     def initiatlization_error(self):
         QMessageBox.warning(self, "Initialization Error!", "There was an error creating a new sale. Exiting...")

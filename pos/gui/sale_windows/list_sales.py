@@ -11,7 +11,7 @@ class ListSales(QWidget):
         self.controller = menu.dashboard.main_menu.controller
 
         self.setWindowTitle("List of Sales")
-        self.setFixedSize(300, 250)
+        self.setFixedSize(500, 600)
 
         layout = QVBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -25,14 +25,17 @@ class ListSales(QWidget):
         layout.addWidget(self.table)
 
         model = QStandardItemModel()
-        model.setHorizontalHeaderLabels(["UPC", "Description", "Price"])
+        model.setHorizontalHeaderLabels(["ID", "Date", "Total", "GST", "PST", "Customer Total"])
 
-        products = self.controller.list_products()
-        for p in products:
+        sales = self.controller.list_sales()
+        for s in sales:
                 row = [
-                    QStandardItem(str(p.upc)),
-                    QStandardItem(p.description),
-                    QStandardItem(f"{p.price:.2f}")
+                    QStandardItem(str(s.id))
+                    QStandardItem(str(s.date))
+                    QStandardItem(f"{s.total:.2f}")
+                    QStandardItem(f"{s.gst:.2f}")
+                    QStandardItem(f"{s.pst:.2f}")
+                    QStandardItem(f"{s.customer_total:.2f}")
                 ]
                 model.appendRow(row)
         

@@ -94,7 +94,7 @@ class RemoveProduct(QWidget):
             f"Are you sure you want to remove product?\n"
             f"New UPC: {key}\n"
             f"New Description: {description}\n"
-            f"New Price: {price}",
+            f"New Price: {price:.2f}",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No
         )

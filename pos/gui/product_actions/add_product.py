@@ -73,7 +73,7 @@ class AddProduct(QWidget):
             QMessageBox.warning(self, "Invalid Price", "Please enter a valid numeric code.")
             return
         try:
-            self.controller.create_product(key, description, price)
+            self.controller.create_product(key_text, description, price)
         except IllegalOperationException:
             QMessageBox.warning(self, "Invalid UPC", "Cannot have two products with the same UPC")
             return

@@ -120,7 +120,7 @@ class RemoveProduct(QWidget):
         except ValueError:
             QMessageBox.warning(self, "Invalid Code", "Please enter a valid numeric code.")
             return
-        product = self.controller.search_product(key)
+        product = self.controller.search_product(key_text)
 
         if product:
             # Show product in the fields

@@ -105,6 +105,9 @@ class ProductMenu(QWidget):
     def list_button_clicked(self):
         if self.list_menu is None:
             self.list_menu = ListProducts(self)
+        if self.list_menu is not None:
+            self.list_menu = None
+            self.list_menu = ListProducts(self)
         self.hide()
         self.list_menu.show()
 

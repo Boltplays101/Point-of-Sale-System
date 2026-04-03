@@ -34,7 +34,7 @@ class ListProducts(QWidget):
         
         self.list_widget.addItems(print_list)
 
-        btn_cancel = QPushButton("Cancel")
+        btn_cancel = QPushButton("Close")
         btn_cancel.clicked.connect(self.cancel_button_clicked)
         layout.addWidget(btn_cancel)
 

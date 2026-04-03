@@ -6,6 +6,7 @@ from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdi
 #Import files
 from pos.gui.sale_windows.sale_line import SaleLine
 from pos.gui.sale_windows.search_sales import SearchSales
+from pos.gui.sale_windows.list_sales import ListSales
 
 class SaleMenu(QWidget):
     def __init__(self, dashboard):
@@ -27,6 +28,11 @@ class SaleMenu(QWidget):
         initiate_btn = QPushButton("Start New Sale")
         initiate_btn.clicked.connect(self.intiate_button_clicked)
         layout.addWidget(initiate_btn)
+
+        #List Sales Button
+        list_btn = QPushButton("List Sales")
+        list_btn.clicked.connect(self.list_button_clicked)
+        layout.addWidget(list_btn)
         
         #Search Sales Button
         search_btn = QPushButton("Search Existing Sales")
@@ -43,6 +49,7 @@ class SaleMenu(QWidget):
         #refrences
         self.sale_line_menu = None
         self.search_sales_menu = None
+        self.list_sales_menu = None
 
     def intiate_button_clicked(self):
         if self.sale_line_menu is None:
@@ -55,6 +62,12 @@ class SaleMenu(QWidget):
             self.search_sales_menu = SearchSales(self)
         self.hide()
         self.search_sales_menu.show()
+
+    def list_button_clicked(self):
+        if self.list_sales_menu is None:
+            self.list_sales_menu = ListSales(self)
+        self.hide()
+        self.list_sales_menu.show()
         
     def return_button_clicked(self):
         self.hide()

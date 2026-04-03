@@ -11,7 +11,7 @@ class ListSales(QWidget):
         self.controller = menu.dashboard.main_menu.controller
 
         self.setWindowTitle("List of Sales")
-        self.setFixedSize(500, 600)
+        self.setFixedSize(700, 500)
 
         layout = QVBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -30,11 +30,11 @@ class ListSales(QWidget):
         sales = self.controller.list_sales()
         for s in sales:
                 row = [
-                    QStandardItem(str(s.id))
-                    QStandardItem(str(s.date))
-                    QStandardItem(f"{s.total:.2f}")
-                    QStandardItem(f"{s.gst:.2f}")
-                    QStandardItem(f"{s.pst:.2f}")
+                    QStandardItem(str(s.id)),
+                    QStandardItem(str(s.date)),
+                    QStandardItem(f"{s.total:.2f}"),
+                    QStandardItem(f"{s.gst:.2f}"),
+                    QStandardItem(f"{s.pst:.2f}"),
                     QStandardItem(f"{s.customer_total:.2f}")
                 ]
                 model.appendRow(row)

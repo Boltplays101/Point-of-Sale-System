@@ -52,7 +52,7 @@ class DashboardWindow(QWidget):
 
     def sale_button_clicked(self):
         if self.sale_menu is None:
-            self.sale_menu = SaleMenu()
+            self.sale_menu = SaleMenu(self)
         self.hide()
         self.sale_menu.show()
 

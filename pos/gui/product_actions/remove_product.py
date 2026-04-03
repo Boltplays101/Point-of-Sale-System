@@ -102,7 +102,7 @@ class RemoveProduct(QWidget):
             return
         
         try:
-            self.controller.delete_product(key)
+            self.controller.delete_product(key_text)
         except IllegalOperationException:
             QMessageBox.warning(self, "Invalid Removal", "Cannot Remove an Object that doesn't exist")
             return

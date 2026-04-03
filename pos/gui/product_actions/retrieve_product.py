@@ -1,8 +1,9 @@
 #Import PyQt6
 import sys
 from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QStandardItemModel, QStandardItem
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  
-                             QMessageBox, QMenu, QHBoxLayout, QListWidget)
+                             QMessageBox, QMenu, QHBoxLayout, QTableView)
 
 class RetrieveProduct(QWidget):
     def __init__(self, menu):
@@ -11,7 +12,7 @@ class RetrieveProduct(QWidget):
         self.controller = menu.dashboard.main_menu.controller
 
         self.setWindowTitle("Retrieve Product Menu")
-        #self.setFixedSize(400, 300)
+        self.setFixedSize(400, 300)
 
         layout = QVBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -21,8 +22,13 @@ class RetrieveProduct(QWidget):
         label.setStyleSheet("font-size: 18px; font-weight: bold;")
         layout.addWidget(label)
 
-        self.list_widget = QListWidget()
-        layout.addWidget(self.list_widget)
+        self.table = QTableView()
+        self.model = QStandardItemModel()
+        self.model.setHorizontalHeaderLabels(["UPC", "Description", "Price"])
+        self.table.setModel(self.model)
+        self.table.horizontalHeader().setStretchLastSection(True)
+
+        layout.addWidget(self.table)    
 
         self.search_word = QLineEdit()
 
@@ -55,17 +61,16 @@ class RetrieveProduct(QWidget):
         search_text = self.search_word.text()
         products = self.controller.retrieve_products(search_text)
 
-        print_list = []
+        self.model.removeRows(0, self.model.rowCount()) 
+
         if products:
             for p in products:
-                text = ""    
-                text = (str(p.upc))
-                text = text + "; " + (p.description)
-                text = text + "; " + (str(p.price))
-                print_list.append(text)
-
-            
-            self.list_widget.addItems(print_list)
+                row = [
+                    QStandardItem(str(p.upc)),
+                    QStandardItem(p.description),
+                    QStandardItem(f"{p.price:.2f}")
+                ]
+                self.model.appendRow(row)
 
             # Disable search until Clear is pressed
             self.btn_search.setEnabled(False)
@@ -75,9 +80,8 @@ class RetrieveProduct(QWidget):
             self.clear_button_clicked()
 
     def clear_button_clicked(self):
-        self.list_widget.clear()
+        self.model.removeRows(0, self.model.rowCount())
         self.search_word.clear()
-        
         self.btn_search.setEnabled(True)
 
     def cancel_button_clicked(self):

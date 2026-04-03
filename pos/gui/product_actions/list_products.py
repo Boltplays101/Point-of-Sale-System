@@ -33,7 +33,7 @@ class ListProducts(QWidget):
                 row = [
                     QStandardItem(str(p.upc)),
                     QStandardItem(p.description),
-                    QStandardItem(str(p.price))
+                    QStandardItem(f"{p.price:.2f}")
                 ]
                 model.appendRow(row)
         

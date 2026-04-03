@@ -106,7 +106,7 @@ class UpdateProduct(QWidget):
             f"Are you sure you want to update product {current_key}?\n\n"
             f"New UPC: {key}\n"
             f"New Description: {description}\n"
-            f"New Price: {price}",
+            f"New Price: {price:.2f}",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No
         )
@@ -139,7 +139,7 @@ class UpdateProduct(QWidget):
             # Show product in the fields
             self.text_code.setText(str(product.upc))
             self.text_description.setText(product.description)
-            self.text_price.setText(str(product.price))
+            self.text_price.setText(f"{product.price:.2f}")
 
             # Disable search until Clear is pressed
             self.btn_search.setEnabled(False)

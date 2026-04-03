@@ -2,6 +2,7 @@ import sys
 from PyQt6.QtCore import Qt, QAbstractTableModel
 from PyQt6.QtWidgets import *
 from pos.controller import Controller
+from pos.sale import Sale
 
 class SearchSales(QWidget):
     def __init__(self, menu):
@@ -9,17 +10,120 @@ class SearchSales(QWidget):
         self.menu = menu
         self.controller:Controller = menu.dashboard.main_menu.controller
         
-        self.setWindowTitle("Sale Line")
-        self.setFixedSize(900, 400)
+        self.setWindowTitle("Search Sales")
+        self.setFixedSize(900, 600)
         
-        layout = QHBoxLayout
+        layout = QHBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
-        sales_table = SaleTable
+        # Left Box
+        left_layout = QVBoxLayout()
+        left_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
-    def buildTableArray() -> list[list]:
+        # Left Title
+        left_title = QLabel("Sales Table")
+        left_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        left_title.setStyleSheet("font-size: 18px; font-weight: bold;")
+        left_layout.addWidget(left_title)
         
-        pass
+        # All Sales Table
+        '''
+        self.table = QTableView()
+        sales_table = SaleTable(self.buildTableArray())
+        self.table.setModel(SaleTable(sales_table))
+        layout.addWidget(sales_table)
+        '''
+        # Middle Box
+        middle_layout = QVBoxLayout()
+        middle_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        
+        # Middle Title
+        middle_title = QLabel("Search Sales")
+        middle_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        middle_title.setStyleSheet("font-size: 18px; font-weight: bold;")
+        middle_layout.addWidget(middle_title)
+        
+        # Sale ID << Accessable
+        id_label = QLabel("Sale ID")
+        middle_layout.addWidget(id_label)
+        self.id_text = QLineEdit()
+        middle_layout.addWidget(self.id_text)
+        
+        # Sale Date
+        date_label = QLabel("Sale Date")
+        middle_layout.addWidget(date_label)
+        self.date_text = QLineEdit()
+        self.date_text.setDisabled(True)
+        middle_layout.addWidget(self.date_text)
+        
+        # Sale Total
+        total_label = QLabel("Sale Total")
+        middle_layout.addWidget(total_label)
+        self.total_text = QLineEdit()
+        self.total_text.setDisabled(True)
+        middle_layout.addWidget(self.total_text)
+        
+        # Button Box
+        btn_layout = QHBoxLayout()
+        btn_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        
+        # Return Button
+        return_btn = QPushButton("Back To Sale Line")
+        return_btn.clicked.connect(self.return_clicked)
+        btn_layout.addWidget(return_btn)
+        btn_layout.addSpacing(25)
+        
+        # Search Button
+        search_btn = QPushButton("Search!")
+        search_btn.clicked.connect(self.search_clicked)
+        btn_layout.addWidget(search_btn)
+        middle_layout.addLayout(btn_layout)
+        
+        # Right Box
+        right_layout = QVBoxLayout()
+        right_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        
+        # Right Title
+        right_title = QLabel("Sale Receipt")
+        right_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        right_title.setStyleSheet("font-size: 18px; font-weight: bold;")
+        right_layout.addWidget(right_title)
+        
+        # Receipt Display
+        self.receipt_text = QPlainTextEdit()
+        self.receipt_text.setReadOnly(True)
+        right_layout.addWidget(self.receipt_text)
+        
+        # Collapse Layouts
+        layout.addLayout(left_layout)
+        layout.addLayout(middle_layout)
+        layout.addLayout(right_layout)
+        self.setLayout(layout)
+        
+    def buildTableArray(self) -> list[list]:
+        table_array = []
+        for sale in self.controller.list_sales():
+            table_array.append([sale.id, sale.date, sale.customer_total, sale.get_number_sale_line_items])
+            continue
+        print(table_array)
+        return table_array
+    
+    def return_clicked(self):
+        self.close()
+        self.menu.show()
+    
+    def search_clicked(self):
+        try:
+            sale:Sale = self.controller.search_sale(int(self.id_text.text()))
+        except:
+            QMessageBox.warning(self, "What.", "What the fuck did you do?")
+            return
+        if sale is None:
+            QMessageBox.warning(self, "Error", "Cannot find Sale.")
+            return
+        self.date_text.setText(str(sale.date))
+        self.total_text.setText(str(sale.customer_total))
+        self.receipt_text.setPlainText(sale.get_sale_receipt())
         
 '''-------------------------------------------------------------------------'''
 

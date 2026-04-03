@@ -46,6 +46,7 @@ class SaleLine(QWidget):
 
         # Button Group
         btn_layout = QHBoxLayout()
+        btn_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
         # Cancel Button
         self.cancel_btn = QPushButton("Cancel Sale")

@@ -107,8 +107,6 @@ class RemoveProduct(QWidget):
             QMessageBox.warning(self, "Invalid Removal", "Cannot Remove an Object that doesn't exist")
             return
         
-        self.clear_button_clicked()
-
         self.hide()
         self.menu.show()
         
@@ -146,3 +144,4 @@ class RemoveProduct(QWidget):
     def cancel_button_clicked(self):
         self.close()
         self.menu.show()
+        

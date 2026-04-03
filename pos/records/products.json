@@ -1,5 +1,7 @@
-{"__type__": "Product", "upc": "12", "description": "a", "price": 1.0}
+{"__type__": "Product", "upc": "12", "description": "a", "price": 22.0}
 {"__type__": "Product", "upc": "13", "description": "ab", "price": 2.0}
 {"__type__": "Product", "upc": "14", "description": "abc", "price": 3.0}
 {"__type__": "Product", "upc": "89", "description": "Twenty Bucks", "price": 20.0}
 {"__type__": "Product", "upc": "123", "description": "Goose", "price": 45.67}
+{"__type__": "Product", "upc": "6769420", "description": "Lindor: Lindt Chocolate", "price": 12.99}
+{"__type__": "Product", "upc": "49823", "description": "Pineapple", "price": 15.22}

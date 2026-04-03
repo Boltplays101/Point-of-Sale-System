@@ -57,6 +57,15 @@ class DashboardWindow(QWidget):
         self.sale_menu.show()
 
     def logout(self):
+        confirm = QMessageBox.question(
+            self,
+            "Confirm Logout",
+            f"Are you sure you want to logout?\n",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No
+        )
+        if confirm != QMessageBox.StandardButton.Yes:
+            return
         self.main_menu.controller.logout()
         self.close()
         self.main_menu.show()

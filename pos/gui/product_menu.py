@@ -81,6 +81,9 @@ class ProductMenu(QWidget):
     def search_button_clicked(self):
         if self.search_menu is None:
             self.search_menu = SearchProduct(self)
+        if self.search_menu is not None:
+            self.search_menu = None
+            self.search_menu = SearchProduct(self)
         self.hide()
         self.search_menu.show()
 
@@ -93,11 +96,17 @@ class ProductMenu(QWidget):
     def update_button_clicked(self):
         if self.update_menu is None:
             self.update_menu = UpdateProduct(self)
+        if self.update_menu is not None:
+            self.update_menu = None
+            self.update_menu = UpdateProduct(self)
         self.hide()
         self.update_menu.show()
 
     def remove_button_clicked(self):
         if self.remove_menu is None:
+            self.remove_menu = RemoveProduct(self)
+        if self.remove_menu is not None:
+            self.remove_menu = None
             self.remove_menu = RemoveProduct(self)
         self.hide()
         self.remove_menu.show()

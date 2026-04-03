@@ -1,4 +1,4 @@
-{"__type__": "Product", "upc": "12", "description": "a", "price": 22.0}
+{"__type__": "Product", "upc": "12", "description": "a", "price": 22.2}
 {"__type__": "Product", "upc": "13", "description": "ab", "price": 2.0}
 {"__type__": "Product", "upc": "14", "description": "abc", "price": 3.0}
 {"__type__": "Product", "upc": "89", "description": "Twenty Bucks", "price": 20.0}

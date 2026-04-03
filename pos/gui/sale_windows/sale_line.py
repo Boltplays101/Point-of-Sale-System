@@ -3,6 +3,10 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QWidget, QVBoxLayout, QLabel, QLineEdit, QHBoxLayout, QPushButton, QMessageBox, QPlainTextEdit
 from pos.controller import Controller
 
+#Import Exceptions
+from pos.exception.no_current_sale_exception import NoCurrentSaleException
+from pos.exception.illegal_operation_exception import IllegalOperationException
+
 class SaleLine(QWidget):
     def __init__(self, menu):
         super().__init__()
@@ -86,12 +90,39 @@ class SaleLine(QWidget):
         layout.addLayout(right_layout)
         self.setLayout(layout)
         
-        try: self.controller.initiate_sale()
-        except: self.initiatlization_error()
-        
+        try:
+            self.controller.initiate_sale()
+        except:
+            self.initiatlization_error()
+ 
+    def showEvent(self, event):
+        super().showEvent(event)
+        try:
+            if self.controller.current_sale is None:
+                self.controller.initiate_sale()
+            self.reset_fields()
+        except IllegalOperationException:
+            self.initiatlization_error()
+
+    def reset_fields(self):
+        self.quantity_text.setEnabled(True)
+        self.upc_text.setEnabled(True)
+        self.recent_text.setEnabled(True)
+        self.cancel_btn.setEnabled(True)
+        self.add_btn.setEnabled(True)
+        self.finish_btn.setEnabled(True)
+        self.complete_btn.setDisabled(True)
+
+        self.quantity_text.clear()
+        self.upc_text.clear()
+        self.recent_text.clear()
+        self.finish_text.clear()
+
     def cancel_clicked(self):
-        try: self.controller.cancel_current_sale()
-        except: QMessageBox.warning(self, "What.", "How did you get this?")
+        try:
+            self.controller.cancel_current_sale()
+        except:
+            QMessageBox.warning(self, "What.", "How did you get this?")
         self.close()
         self.menu.show()
         
@@ -103,6 +134,11 @@ class SaleLine(QWidget):
             QMessageBox.warning(self, "Error", "Cannot add item.")
             return
         self.recent_text.setText("Last Added Item: " + str(self.controller.print_sale_line_item(self.controller.current_sale.get_number_sale_line_items())))
+        
+        self.quantity_text.clear()
+        self.upc_text.clear()
+
+        self.upc_text.setFocus()
         
     def finish_clicked(self):
         try:

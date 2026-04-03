@@ -13,6 +13,7 @@ class SaleLineMenu(QWidget):
         self.setWindowTitle("Sale Line Started")
         #self.setFixedSize(1000, 1000)
         
+        # Outer Layout
         layout = QVBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
@@ -22,32 +23,49 @@ class SaleLineMenu(QWidget):
         label.setStyleSheet("font-size: 18px; font-weight: bold;")
         layout.addWidget(label)
         
-        # Quantity
+        # Left-Right Layout
+        lr_layout = QHBoxLayout()
+        lr_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        
+        ## Left Layout
+        left_layout = QVBoxLayout()
+        left_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        
+        ### Quantity
         quantity_label = QLabel("Quantity")
-        layout.addWidget(quantity_label)
+        left_layout.addWidget(quantity_label)
         self.quantity_text = QLineEdit()
         self.quantity_text.setInputMask('d')
-        layout.addWidget(self.quantity_text)
+        left_layout.addWidget(self.quantity_text)
         
-        # UPC
+        ### UPC
         upc_label = QLabel("Product Code")
-        layout.addWidget(upc_label)
+        left_layout.addWidget(upc_label)
         self.upc_text = QLineEdit()
         self.upc_text.setInputMask('00000000')
-        layout.addWidget(self.upc_text)
+        left_layout.addWidget(self.upc_text)
+        
+        ## Most Recent Item
+        
         
         # Button Group
         btn_layout = QHBoxLayout()
         
-        # Cancel Button
+        ## Cancel Button
         cancel_btn = QPushButton("Cancel Sale")
         cancel_btn.clicked.connect(self.cancel_clicked)
         btn_layout.addWidget(cancel_btn)
         btn_layout.addSpacing(20)
         
-        # Finish Button
+        ## Add Button
+        add_btn = QPushButton("Add Sale")
+        #add_btn.clicked.connect(self.funtion)
+        btn_layout.addWidget(add_btn)
+        btn_layout.addSpacing(20)
+        
+        ## Finish Button
         finish_btn = QPushButton("Finish Sale")
-        finish_btn.clicked.connect(self.funtion)
+        #finish_btn.clicked.connect(self.funtion)
         btn_layout.addWidget(finish_btn)
         
         # Collapse Layouts
@@ -58,6 +76,8 @@ class SaleLineMenu(QWidget):
         except: self.initiatlization_error()
         
     def cancel_clicked(self):
+        try: self.controller.cancel_current_sale()
+        except: QMessageBox.warning(self, "What.", "How did you get this?")
         self.close()
         self.menu.show()
         

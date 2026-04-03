@@ -41,7 +41,7 @@ class SaleMenu(QWidget):
         self.initiate_menu = None
         
     def intiate_button_clicked(self):
-        if self.initiate_menu is None: self.initiate_menu = SaleLineMenu(self)
+        self.initiate_menu = SaleLineMenu(self)
         self.hide()
         self.initiate_menu.show()
         

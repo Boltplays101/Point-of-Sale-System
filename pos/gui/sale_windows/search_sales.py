@@ -17,7 +17,8 @@ class SearchSales(QWidget):
         
         sales_table = SaleTable
         
-    def buildTable():
+    def buildTableArray() -> list[list]:
+        
         pass
         
 '''-------------------------------------------------------------------------'''
@@ -31,7 +32,7 @@ class SaleTable(QAbstractTableModel):
         if role == Qt.ItemDataRole.DisplayRole: return self._data[index.row()][index.column()]
     
     def rowCount(self, index):
-        return 4
+        return len(self._data)
     
     def columnCount(self, index):
-        return index
+        return len(self._data[0])

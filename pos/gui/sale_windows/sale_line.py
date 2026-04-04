@@ -29,17 +29,17 @@ class SaleLine(QWidget):
         label.setStyleSheet("font-size: 18px; font-weight: bold;")
         left_layout.addWidget(label)
         
-        # Quantity
-        quantity_label = QLabel("Quantity")
-        left_layout.addWidget(quantity_label)
-        self.quantity_text = QLineEdit()
-        left_layout.addWidget(self.quantity_text)
-        
         # UPC
         upc_label = QLabel("Product Code")
         left_layout.addWidget(upc_label)
         self.upc_text = QLineEdit()
         left_layout.addWidget(self.upc_text)
+        
+        # Quantity
+        quantity_label = QLabel("Quantity")
+        left_layout.addWidget(quantity_label)
+        self.quantity_text = QLineEdit()
+        left_layout.addWidget(self.quantity_text)
         
         # Most Recent Item
         recent_label = QLabel("Last Added Item:")
@@ -89,21 +89,16 @@ class SaleLine(QWidget):
         layout.addLayout(left_layout)
         layout.addLayout(right_layout)
         self.setLayout(layout)
-        
-        try:
-            self.controller.initiate_sale()
-        except:
-            self.initiatlization_error()
  
     def showEvent(self, event):
         super().showEvent(event)
-        try:
-            if self.controller.current_sale is None:
-                self.controller.initiate_sale()
-            self.reset_fields()
-        except IllegalOperationException:
-            self.initiatlization_error()
+        try: self.controller.initiate_sale()
+        except:
+            QMessageBox.warning(self, "Initialization Error!", "There was an error creating a new sale. Did you start another one?")
+            self.close()
+            self.menu.show()
 
+    ''' # This is never needed. A new widget is created whenever SaleMenu.
     def reset_fields(self):
         self.quantity_text.setEnabled(True)
         self.upc_text.setEnabled(True)
@@ -117,12 +112,11 @@ class SaleLine(QWidget):
         self.upc_text.clear()
         self.recent_text.clear()
         self.finish_text.clear()
+    '''
 
     def cancel_clicked(self):
-        try:
-            self.controller.cancel_current_sale()
-        except:
-            QMessageBox.warning(self, "What.", "How did you get this?")
+        try: self.controller.cancel_current_sale()
+        except: QMessageBox.warning(self, "Error", "Something went wrong. Are you sure you initiated the sale properly?")
         self.close()
         self.menu.show()
         
@@ -131,13 +125,11 @@ class SaleLine(QWidget):
             self.controller.add_new_sale_line_item(float(self.quantity_text.text()), str(self.upc_text.text()))
             self.finish_text.setPlainText(self.controller.print_sale_receipt())
         except:
-            QMessageBox.warning(self, "Error", "Cannot add item.")
+            QMessageBox.warning(self, "Error", "Cannot add item. Are you sure the upc code is correct?")
             return
         self.recent_text.setText("Last Added Item: " + str(self.controller.print_sale_line_item(self.controller.current_sale.get_number_sale_line_items())))
-        
-        self.quantity_text.clear()
         self.upc_text.clear()
-
+        self.quantity_text.clear()
         self.upc_text.setFocus()
         
     def finish_clicked(self):
@@ -145,7 +137,7 @@ class SaleLine(QWidget):
             final_sale = self.controller.finish_current_sale()
             self.finish_text.setPlainText(final_sale.get_sale_receipt())
         except:
-            QMessageBox.warning(self, "Error", "Cannot finish sale, cancel and retry?")
+            QMessageBox.warning(self, "Error", "Cannot finish sale. Is there at least 1 item added?")
             return
         self.quantity_text.setDisabled(True)
         self.upc_text.setDisabled(True)

@@ -1,7 +1,7 @@
 import sys
-from PyQt6.QtCore import Qt, QAbstractTableModel
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  
-                             QMessageBox, QMenu, QHBoxLayout, QListWidget, QPlainTextEdit)
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  QMessageBox, QHBoxLayout, QPlainTextEdit, QTableView, QHeaderView
+from PyQt6.QtGui import QStandardItemModel, QStandardItem
 from pos.controller import Controller
 from pos.sale import Sale
 
@@ -12,7 +12,8 @@ class SearchSales(QWidget):
         self.controller:Controller = menu.dashboard.main_menu.controller
         
         self.setWindowTitle("Search Sales")
-        self.setFixedSize(900, 600)
+        self.setMinimumSize(1200,600)
+        #self.setFixedSize(1200, 900)
         
         layout = QHBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -28,12 +29,27 @@ class SearchSales(QWidget):
         left_layout.addWidget(left_title)
         
         # All Sales Table
-        '''
         self.table = QTableView()
-        sales_table = SaleTable(self.buildTableArray())
-        self.table.setModel(SaleTable(sales_table))
-        layout.addWidget(sales_table)
-        '''
+        model = QStandardItemModel()
+        model.setHorizontalHeaderLabels(["ID", "Date", "Total", "GST", "PST", "Customer Total"])
+        sales = self.controller.list_sales()
+        for s in sales:
+                row = [
+                    QStandardItem(str(s.id)),
+                    QStandardItem(str(s.date)),
+                    QStandardItem(f"{s.total:.2f}"),
+                    QStandardItem(f"{s.gst:.2f}"),
+                    QStandardItem(f"{s.pst:.2f}"),
+                    QStandardItem(f"{s.customer_total:.2f}")
+                ]
+                model.appendRow(row)
+        self.table.setModel(model)
+        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.table.resizeColumnsToContents()
+        self.table.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
+        self.table.setEditTriggers(QTableView.EditTrigger.NoEditTriggers)
+        left_layout.addWidget(self.table)
+        
         # Middle Box
         middle_layout = QVBoxLayout()
         middle_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -96,19 +112,11 @@ class SearchSales(QWidget):
         right_layout.addWidget(self.receipt_text)
         
         # Collapse Layouts
-        layout.addLayout(left_layout)
+        layout.addLayout(left_layout, 1)
         layout.addLayout(middle_layout)
-        layout.addLayout(right_layout)
+        layout.addLayout(right_layout, 1)
         self.setLayout(layout)
-        
-    def buildTableArray(self) -> list[list]:
-        table_array = []
-        for sale in self.controller.list_sales():
-            table_array.append([sale.id, sale.date, sale.customer_total, sale.get_number_sale_line_items])
-            continue
-        print(table_array)
-        return table_array
-    
+
     def return_clicked(self):
         self.close()
         self.menu.show()
@@ -117,7 +125,7 @@ class SearchSales(QWidget):
         try:
             sale:Sale = self.controller.search_sale(int(self.id_text.text()))
         except:
-            QMessageBox.warning(self, "What.", "What the fuck did you do?")
+            QMessageBox.warning(self, "Error", "Can't find Sale. Are you sure you got the ID correct?")
             return
         if sale is None:
             QMessageBox.warning(self, "Error", "Cannot find Sale.")
@@ -125,19 +133,3 @@ class SearchSales(QWidget):
         self.date_text.setText(str(sale.date))
         self.total_text.setText(str(sale.customer_total))
         self.receipt_text.setPlainText(sale.get_sale_receipt())
-        
-'''-------------------------------------------------------------------------'''
-
-class SaleTable(QAbstractTableModel):
-    def __init__(self, data):
-        super().__init__()
-        self._data = data
-        
-    def data(self, index, role):
-        if role == Qt.ItemDataRole.DisplayRole: return self._data[index.row()][index.column()]
-    
-    def rowCount(self, index):
-        return len(self._data)
-    
-    def columnCount(self, index):
-        return len(self._data[0])

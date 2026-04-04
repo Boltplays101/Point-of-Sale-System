@@ -6,7 +6,6 @@ from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdi
 #Import files
 from pos.gui.sale_windows.sale_line import SaleLine
 from pos.gui.sale_windows.search_sales import SearchSales
-from pos.gui.sale_windows.list_sales import ListSales
 
 class SaleMenu(QWidget):
     def __init__(self, dashboard):
@@ -29,10 +28,12 @@ class SaleMenu(QWidget):
         initiate_btn.clicked.connect(self.intiate_button_clicked)
         layout.addWidget(initiate_btn)
 
+        ''' # Don't need this anymore, Search Sales has it.
         #List Sales Button
         list_btn = QPushButton("List Sales")
         list_btn.clicked.connect(self.list_button_clicked)
         layout.addWidget(list_btn)
+        '''
         
         #Search Sales Button
         search_btn = QPushButton("Search Existing Sales")
@@ -46,28 +47,32 @@ class SaleMenu(QWidget):
 
         self.setLayout(layout)
 
-        #refrences
+        ''' # References aren't needed since nothing references them.
+        # References
         self.sale_line_menu = None
+        #self.list_sales_menu = None
+        '''
         self.search_sales_menu = None
-        self.list_sales_menu = None
 
     def intiate_button_clicked(self):
-        if self.sale_line_menu is None:
-            self.sale_line_menu = SaleLine(self)
+        #if self.sale_line_menu is None: # Don't want persistent windows.
+        self.sale_line_menu = SaleLine(self)
         self.hide()
         self.sale_line_menu.show()
         
     def search_button_clicked(self):
-        if self.search_sales_menu is None:
-            self.search_sales_menu = SearchSales(self)
+        #if self.search_sales_menu is None: # Can't have persistent windows.
+        self.search_sales_menu = SearchSales(self)
         self.hide()
         self.search_sales_menu.show()
 
+    ''' # Don't need this anymore.
     def list_button_clicked(self):
         if self.list_sales_menu is None:
             self.list_sales_menu = ListSales(self)
         self.hide()
         self.list_sales_menu.show()
+    '''
         
     def return_button_clicked(self):
         self.hide()

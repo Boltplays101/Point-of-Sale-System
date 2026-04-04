@@ -2,13 +2,34 @@
 import sys
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  
-                             QMessageBox, QMenu, QHBoxLayout)
+                             QMessageBox, QHBoxLayout)
 
 #Import Exceptions
 from pos.exception.illegal_operation_exception import IllegalOperationException
 
 class RemoveProduct(QWidget):
+    """
+    A PyQt6 window that allows the user to search for an existing product and
+    remove it from the POS system.
+
+    The user enters a UPC code, searches for the product, and if found, the
+    product's details are displayed. The user may then confirm removal. The
+    widget handles validation, missing products, and illegal operations raised
+    by the controller.
+
+    Parameters
+    ----------
+    menu : QWidget
+        The parent menu window that opened this RemoveProduct window.
+        When this window closes, control returns to `menu`.
+    """
+
+
     def __init__(self, menu):
+        """
+        Initialize the RemoveProduct window, build the UI, and prepare the
+        search and removal controls.
+        """
         super().__init__()
         self.menu = menu
         self.controller = menu.dashboard.main_menu.controller
@@ -72,6 +93,16 @@ class RemoveProduct(QWidget):
         self.setLayout(layout)
 
     def remove_button_clicked(self):
+        """
+        Attempt to remove the currently displayed product.
+
+        Steps:
+        1. Validate that a product is loaded (UPC and price must be numeric).
+        2. Ask the user for confirmation.
+        3. Call the controller to delete the product.
+        4. Handle invalid removals (e.g., product no longer exists).
+        5. Return to the parent menu on success.
+        """
         key_text = self.text_code.text()
         try:
             key = int(key_text)
@@ -112,6 +143,12 @@ class RemoveProduct(QWidget):
         
 
     def search_button_clicked(self):
+        """
+        Search for a product using the UPC entered in the search field.
+
+        If found, the product details are displayed and the search button is
+        disabled until the user presses Clear. If not found, a warning is shown.
+        """
         key_text = self.search_code.text()
         try:
             key = int(key_text)
@@ -134,6 +171,9 @@ class RemoveProduct(QWidget):
             self.clear_button_clicked()
 
     def clear_button_clicked(self):
+        """
+        Clear all displayed product information and re-enable searching.
+        """
         self.text_code.setText("")
         self.text_description.setText("")
         self.text_price.setText("")
@@ -142,6 +182,9 @@ class RemoveProduct(QWidget):
         self.btn_search.setEnabled(True)
 
     def cancel_button_clicked(self):
+        """
+        Close the RemoveProduct window and return to the parent menu.
+        """
         self.close()
         self.menu.show()
         

@@ -3,10 +3,31 @@ import sys
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QStandardItemModel, QStandardItem
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  
-                             QMessageBox, QMenu, QHBoxLayout, QTableView)
+                             QMessageBox, QHBoxLayout, QTableView)
 
 class RetrieveProduct(QWidget):
+    """
+    A PyQt6 window that allows the user to search for products using a keyword
+    or partial text match. All matching products are displayed in a table.
+
+    This widget supports:
+    - Keyword-based searching (UPC, description, etc.)
+    - Displaying multiple results in a QTableView
+    - Clearing results and resetting the search state
+    - Returning to the parent menu
+
+    Parameters
+    ----------
+    menu : QWidget
+        The parent menu window that opened this RetrieveProduct window.
+        When this window closes, control returns to `menu`.
+    """
+
     def __init__(self, menu):
+        """
+        Initialize the RetrieveProduct window, build the UI, and prepare the
+        table model used to display search results.
+        """
         super().__init__()
         self.menu = menu
         self.controller = menu.dashboard.main_menu.controller
@@ -58,6 +79,17 @@ class RetrieveProduct(QWidget):
         self.setLayout(layout)
 
     def search_button_clicked(self):
+        """
+        Perform a keyword search using the text entered in the search field.
+
+        Steps:
+        1. Retrieve matching products from the controller.
+        2. Clear any previous results.
+        3. Populate the table with the new results.
+        4. Disable the search button until the user presses Clear.
+
+        If no products match, a warning is shown and the fields are reset.
+        """
         search_text = self.search_word.text()
         products = self.controller.retrieve_products(search_text)
 
@@ -80,11 +112,17 @@ class RetrieveProduct(QWidget):
             self.clear_button_clicked()
 
     def clear_button_clicked(self):
+        """
+        Clear the table, reset the search field, and re-enable the search button.
+        """
         self.model.removeRows(0, self.model.rowCount())
         self.search_word.clear()
         self.btn_search.setEnabled(True)
 
     def cancel_button_clicked(self):
+        """
+        Clear the window and return to the parent menu.
+        """
         self.clear_button_clicked()
         self.close()
         self.menu.show()

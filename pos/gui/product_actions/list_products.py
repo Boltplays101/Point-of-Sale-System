@@ -6,7 +6,25 @@ from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdi
                              QMessageBox, QMenu, QHBoxLayout, QTableView, QHeaderView)
 
 class ListProducts(QWidget):
+    """
+    A PyQt6 window that displays all products currently stored in the POS system.
+
+    This widget retrieves product data from the controller, formats it into a
+    QStandardItemModel, and displays it in a non-editable QTableView. The user
+    can close the window to return to the previous menu.
+
+    Parameters
+    ----------
+    menu : QWidget
+        The parent menu window that opened this ListProducts window.
+        When this window closes, control returns to `menu`.
+    """
+
     def __init__(self, menu):
+        """
+        Initialize the ListProducts window, build the UI, and populate the table
+        with product data retrieved from the controller.
+        """
         super().__init__()
         self.menu = menu
         self.controller = menu.dashboard.main_menu.controller
@@ -50,5 +68,8 @@ class ListProducts(QWidget):
         self.setLayout(layout)
 
     def cancel_button_clicked(self):
+        """
+        Closes the ListProducts window and returns to the parent menu.
+        """
         self.close()
         self.menu.show()

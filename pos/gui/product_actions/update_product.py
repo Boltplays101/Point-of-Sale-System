@@ -2,13 +2,32 @@
 import sys
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  
-                             QMessageBox, QMenu, QHBoxLayout)
+                             QMessageBox, QHBoxLayout)
 
 #Import Exceptions
 from pos.exception.illegal_operation_exception import IllegalOperationException
 
 class UpdateProduct(QWidget):
+    """
+    A PyQt6 window that allows the user to update an existing product in the POS system.
+
+    The user searches for a product by UPC. If found, the product fields become
+    editable, allowing the user to modify the UPC, description, and price. The
+    widget validates input, confirms changes, and handles illegal operations such
+    as attempting to update a product to a UPC that already exists.
+
+    Parameters
+    ----------
+    menu : QWidget
+        The parent menu window that opened this UpdateProduct window.
+        When this window closes, control returns to `menu`.
+    """
+
     def __init__(self, menu):
+        """
+        Initialize the UpdateProduct window, build the UI, and prepare the
+        search and update controls.
+        """
         super().__init__()
         self.menu = menu
         self.controller = menu.dashboard.main_menu.controller
@@ -77,6 +96,17 @@ class UpdateProduct(QWidget):
         self.setLayout(layout)
 
     def change_button_clicked(self):
+        """
+        Apply updates to the selected product.
+
+        Steps:
+        1. Validate the original UPC and the new UPC.
+        2. Validate the new price.
+        3. Confirm the update with the user.
+        4. Attempt to update the product via the controller.
+        5. Handle duplicate UPC errors.
+        6. Clear fields and return to the menu on success.
+        """
         current_key_text = self.search_code.text()
         try:
             current_key = int(current_key_text)
@@ -127,6 +157,18 @@ class UpdateProduct(QWidget):
         self.menu.show()
 
     def search_button_clicked(self):
+        """
+        Search for a product using the UPC entered in the search field.
+
+        If found:
+        - The product fields are populated.
+        - Editing is enabled.
+        - The search button is disabled until Clear is pressed.
+
+        If not found:
+        - A warning is shown.
+        - All fields are cleared.
+        """
         key_text = self.search_code.text()
         try:
             key = int(key_text)
@@ -153,6 +195,9 @@ class UpdateProduct(QWidget):
             self.clear_button_clicked()
 
     def clear_button_clicked(self):
+        """
+        Clear all fields and re-enable searching.
+        """
         self.text_code.setText("")
         self.text_description.setText("")
         self.text_price.setText("")
@@ -161,5 +206,8 @@ class UpdateProduct(QWidget):
         self.btn_search.setEnabled(True)
 
     def cancel_button_clicked(self):
+        """
+        Close the UpdateProduct window and return to the parent menu.
+        """
         self.close()
         self.menu.show()

@@ -2,10 +2,29 @@
 import sys
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  
-                             QMessageBox, QMenu, QHBoxLayout)
+                             QMessageBox, QHBoxLayout)
 
 class SearchProduct(QWidget):
+    """
+    A PyQt6 window that allows the user to search for a single product by UPC.
+
+    The user enters an 8‑digit product code, and if the product exists, its
+    details (UPC, description, and price) are displayed. The search button is
+    disabled until the user clears the results, preventing repeated searches
+    without resetting the UI.
+
+    Parameters
+    ----------
+    menu : QWidget
+        The parent menu window that opened this SearchProduct window.
+        When this window closes, control returns to `menu`.
+    """
+
     def __init__(self, menu):
+        """
+        Initialize the SearchProduct window, build the UI, and prepare the
+        search and display fields.
+        """
         super().__init__()
         self.menu = menu
         self.controller = menu.dashboard.main_menu.controller
@@ -64,6 +83,15 @@ class SearchProduct(QWidget):
         self.setLayout(layout)
 
     def search_button_clicked(self):
+        """
+        Search for a product using the UPC entered in the search field.
+
+        Steps:
+        1. Validate that the UPC is numeric.
+        2. Query the controller for the product.
+        3. If found, display its details and disable the search button.
+        4. If not found, show a warning and clear the fields.
+        """
         key_text = self.search_code.text()
         try:
             key = int(key_text)
@@ -86,6 +114,9 @@ class SearchProduct(QWidget):
             self.clear_button_clicked()
 
     def clear_button_clicked(self):
+        """
+        Clear all displayed product information and re-enable searching.
+        """
         self.text_code.setText("")
         self.text_description.setText("")
         self.text_price.setText("")
@@ -94,5 +125,8 @@ class SearchProduct(QWidget):
         self.btn_search.setEnabled(True)
 
     def cancel_button_clicked(self):
+        """
+        Close the SearchProduct window and return to the parent menu.
+        """
         self.close()
         self.menu.show()

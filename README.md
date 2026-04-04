@@ -2,6 +2,7 @@
 
 1. Bro why is the products.json file saving non-string variables???
 2. Trying to see all products more than once returns nothing for some reason.
+I hope you fixed it.
 
 ## Getting started
 

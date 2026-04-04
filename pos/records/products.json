@@ -1,7 +1,10 @@
-{"__type__": "Product", "upc": "12", "description": "a", "price": 22.2}
-{"__type__": "Product", "upc": "13", "description": "ab", "price": 2.0}
-{"__type__": "Product", "upc": "14", "description": "abc", "price": 3.0}
-{"__type__": "Product", "upc": "89", "description": "Twenty Bucks", "price": 20.0}
+{"__type__": "Product", "upc": "1", "description": "Organic Apple", "price": 22.2}
+{"__type__": "Product", "upc": "2", "description": "Banna", "price": 2.0}
+{"__type__": "Product", "upc": "3", "description": "Cinnamon", "price": 3.0}
+{"__type__": "Product", "upc": "4", "description": "Twenty Bucks", "price": 20.0}
 {"__type__": "Product", "upc": "123", "description": "Goose", "price": 45.67}
 {"__type__": "Product", "upc": "6769420", "description": "Lindor: Lindt Chocolate", "price": 12.99}
 {"__type__": "Product", "upc": "49823", "description": "Pineapple", "price": 15.22}
+{"__type__": "Product", "upc": "33", "description": "Charlie's Cool Coffee", "price": 15.22}
+{"__type__": "Product", "upc": "22", "description": "Premium Leslie's Coffee", "price": 35.22}
+{"__type__": "Product", "upc": "0", "description": "Potato", "price": 0.01}

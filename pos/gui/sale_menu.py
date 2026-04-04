@@ -1,7 +1,7 @@
 #Import PyQt6
 import sys
 from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  QMessageBox, QTableView, QPlainTextEdit)
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QPushButton, QLabel
 
 #Import files
 from pos.gui.sale_windows.sale_line import SaleLine
@@ -47,21 +47,12 @@ class SaleMenu(QWidget):
 
         self.setLayout(layout)
 
-        ''' # References aren't needed since nothing references them.
-        # References
-        self.sale_line_menu = None
-        #self.list_sales_menu = None
-        '''
-        self.search_sales_menu = None
-
     def intiate_button_clicked(self):
-        #if self.sale_line_menu is None: # Don't want persistent windows.
         self.sale_line_menu = SaleLine(self)
         self.hide()
         self.sale_line_menu.show()
         
     def search_button_clicked(self):
-        #if self.search_sales_menu is None: # Can't have persistent windows.
         self.search_sales_menu = SearchSales(self)
         self.hide()
         self.search_sales_menu.show()

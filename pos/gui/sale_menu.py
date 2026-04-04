@@ -1,7 +1,7 @@
 #Import PyQt6
 import sys
 from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  QMessageBox, QTableView, QPlainTextEdit)
+from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel)
 
 #Import files
 from pos.gui.sale_windows.sale_line import SaleLine
@@ -9,6 +9,24 @@ from pos.gui.sale_windows.search_sales import SearchSales
 from pos.gui.sale_windows.list_sales import ListSales
 
 class SaleMenu(QWidget):
+    """
+    SaleMenu provides the main navigation interface for all sale-related
+    operations in the POS system. It acts as a central hub that allows the user
+    to perform the following actions:
+
+        • Start a new sale
+        • List all recorded sales
+        • Search for existing sales
+        • Return to the main dashboard
+
+    This window is opened from the Dashboard and can return control back to it.
+
+    Parameters
+    ----------
+    dashboard : QWidget
+        The main dashboard window that launched this menu.
+    """
+
     def __init__(self, dashboard):
         super().__init__()
         self.dashboard = dashboard
@@ -52,23 +70,38 @@ class SaleMenu(QWidget):
         self.list_sales_menu = None
 
     def intiate_button_clicked(self):
+        """
+        Opens the SaleLine window to begin a new sale.
+        Creates the window only once and reuses it.
+        """
         if self.sale_line_menu is None:
             self.sale_line_menu = SaleLine(self)
         self.hide()
         self.sale_line_menu.show()
         
     def search_button_clicked(self):
+        """
+        Opens the SearchSales window.
+        Creates the window only once and reuses it.
+        """
         if self.search_sales_menu is None:
             self.search_sales_menu = SearchSales(self)
         self.hide()
         self.search_sales_menu.show()
 
     def list_button_clicked(self):
+        """
+        Opens the ListSales window.
+        Creates the window only once and reuses it.
+        """
         if self.list_sales_menu is None:
             self.list_sales_menu = ListSales(self)
         self.hide()
         self.list_sales_menu.show()
         
     def return_button_clicked(self):
+        """
+        Returns the user to the main dashboard.
+        """
         self.hide()
         self.dashboard.show()

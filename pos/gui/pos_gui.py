@@ -6,22 +6,30 @@ from pos.gui.login import LoginWindow
 #Import PyQt6
 import sys
 from PyQt6.QtCore import Qt
-from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  QMessageBox)
-
-#Import Exceptions
-from pos.exception.invalid_login_exception import InvalidLoginException
-from pos.exception.duplicate_login_exception import DuplicateLoginException
-from pos.exception.invalid_logout_exception import InvalidLogoutException
-from pos.exception.illegal_access_exception import IllegalAccessException
-from pos.exception.illegal_operation_exception import IllegalOperationException
-from pos.exception.no_current_sale_exception import NoCurrentSaleException
-from pos.exception.invalid_product_exception import InvalidProductException
-
-
+from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, QPushButton, QLabel)
 
 class PosGUI(QMainWindow):
+    """
+    Main menu window for the Point of Sale (POS) system.
+
+    This class represents the first screen users see when launching the
+    application. It provides navigation to the login window and handles
+    initialization of the system configuration and controller.
+
+    Attributes
+    ----------
+    configuration : Configuration
+        The system-wide configuration object. Autosave is enabled here.
+    controller : Controller
+        The main controller responsible for POS logic.
+    login_window : LoginWindow or None
+        A reference to the login window, created on demand.
+    """
 
     def __init__(self):
+        """
+        Initialize the main menu window, configure autosave, and build the UI.
+        """
         super().__init__()
         # set autosave to True to ensure persistence is working
         self.configuration = Configuration()
@@ -58,6 +66,12 @@ class PosGUI(QMainWindow):
         self.login_window = None
        
     def login_button_clicked(self):
+        """
+        Handle the Login button click.
+
+        Creates the login window if it does not already exist, hides the
+        main menu, and displays the login screen.
+        """
         if self.login_window is None:
             self.login_window = LoginWindow(self)
 
@@ -67,13 +81,17 @@ class PosGUI(QMainWindow):
         self.login_window.activateWindow()
 
     def quit_button_clicked(self):
-        ''' quit the program '''
-        
+        """
+        Quit the application.
+        """
         QApplication.quit()
 
 
 
 def main():
+    """
+    Entry point for launching the POS GUI application.
+    """
     app = QApplication(sys.argv)
     window = PosGUI()
     window.show()

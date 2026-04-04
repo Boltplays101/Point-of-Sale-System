@@ -11,7 +11,34 @@ from pos.exception.duplicate_login_exception import DuplicateLoginException
 from pos.gui.dashboard import DashboardWindow
 
 class LoginWindow(QWidget):
+    """
+    Login screen for the POS system.
+
+    This window allows users to enter their credentials and attempts to log
+    them in through the system controller. On successful login, the dashboard
+    window is opened. On failure, appropriate error messages are displayed.
+
+    Parameters
+    ----------
+    main_menu : QWidget
+        Reference to the main menu window. Used to return to the main menu
+        when cancelling login and to access the shared controller instance.
+
+    Attributes
+    ----------
+    controller : Controller
+        The shared controller instance used to authenticate users.
+    main_menu : QWidget
+        Reference to the main menu window.
+    username : QLineEdit
+        Input field for the username.
+    password : QLineEdit
+        Input field for the password (masked).
+    dashboard : DashboardWindow or None
+        Reference to the dashboard window created after successful login.
+    """
     def __init__(self, main_menu):
+        """Initialize the login window and build the UI."""
         super().__init__()
         self.controller = main_menu.controller 
         self.main_menu = main_menu
@@ -55,6 +82,19 @@ class LoginWindow(QWidget):
         self.dashboard = None
 
     def submit_login(self):
+        """
+        Attempt to authenticate the user.
+
+        Retrieves the username and password from the input fields and calls
+        the controller's login method. If authentication succeeds, the
+        dashboard window is opened. If authentication fails, an appropriate
+        error message is shown.
+
+        Exceptions
+        ----------
+        InvalidLoginException
+            Raised when the username or password is incorrect.
+        """
         username = self.username.text()
         password = self.password.text()
 
@@ -63,8 +103,6 @@ class LoginWindow(QWidget):
             self.dashboard = DashboardWindow(self.main_menu)   # keep a reference
             self.dashboard.show()
             self.close()
-        except DuplicateLoginException:
-            QMessageBox.warning(self, "Already logged in")
         except InvalidLoginException:
             QMessageBox.warning(self, "Login Failed", "Incorrect username or password")
 

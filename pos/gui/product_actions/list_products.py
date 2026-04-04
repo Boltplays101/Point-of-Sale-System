@@ -2,8 +2,7 @@
 import sys
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QStandardItemModel, QStandardItem
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  
-                             QMessageBox, QMenu, QHBoxLayout, QTableView, QHeaderView)
+from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QTableView, QHeaderView)
 
 class ListProducts(QWidget):
     """

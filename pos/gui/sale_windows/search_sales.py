@@ -1,7 +1,8 @@
 import sys
 from PyQt6.QtCore import Qt, QAbstractTableModel
+from PyQt6.QtGui import QStandardItemModel, QStandardItem
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  
-                             QMessageBox, QHBoxLayout, QPlainTextEdit)
+                             QMessageBox, QHBoxLayout, QPlainTextEdit, QHeaderView, QTableView)
 from pos.controller import Controller
 from pos.sale import Sale
 

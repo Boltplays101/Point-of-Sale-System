@@ -2,7 +2,6 @@
 import sys
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel)
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QPushButton, QLabel
 
 #Import files
 from pos.gui.sale_windows.sale_line import SaleLine
@@ -65,6 +64,11 @@ class SaleMenu(QWidget):
         layout.addWidget(return_btn)
 
         self.setLayout(layout)
+
+        #Refrences
+        self.sale_line_menu = None
+        self.search_sales_menu = None
+        #self.list_sales_menu = None
 
     def intiate_button_clicked(self):
         """

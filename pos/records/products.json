@@ -7,3 +7,4 @@
 {"__type__": "Product", "upc": "49823", "description": "Pineapple", "price": 15.22}
 {"__type__": "Product", "upc": "33", "description": "Charlie's Cool Coffee", "price": 15.22}
 {"__type__": "Product", "upc": "22", "description": "Premium Leslie's Coffee", "price": 35.22}
+{"__type__": "Product", "upc": "0", "description": "Potato", "price": 0.01}

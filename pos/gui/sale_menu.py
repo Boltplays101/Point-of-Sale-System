@@ -1,11 +1,8 @@
 #Import PyQt6
 import sys
 from PyQt6.QtCore import Qt
-<<<<<<< HEAD
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel)
-=======
 from PyQt6.QtWidgets import QWidget, QVBoxLayout, QPushButton, QLabel
->>>>>>> 4c6c973ce578b390f890f5fd54325261a289cea6
 
 #Import files
 from pos.gui.sale_windows.sale_line import SaleLine
@@ -70,30 +67,24 @@ class SaleMenu(QWidget):
         self.setLayout(layout)
 
     def intiate_button_clicked(self):
-<<<<<<< HEAD
         """
         Opens the SaleLine window to begin a new sale.
         Creates the window only once and reuses it.
         """
         if self.sale_line_menu is None:
             self.sale_line_menu = SaleLine(self)
-=======
         self.sale_line_menu = SaleLine(self)
->>>>>>> 4c6c973ce578b390f890f5fd54325261a289cea6
         self.hide()
         self.sale_line_menu.show()
         
     def search_button_clicked(self):
-<<<<<<< HEAD
         """
         Opens the SearchSales window.
         Creates the window only once and reuses it.
         """
         if self.search_sales_menu is None:
             self.search_sales_menu = SearchSales(self)
-=======
         self.search_sales_menu = SearchSales(self)
->>>>>>> 4c6c973ce578b390f890f5fd54325261a289cea6
         self.hide()
         self.search_sales_menu.show()
 

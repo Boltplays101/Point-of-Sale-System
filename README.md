@@ -1,9 +1,5 @@
 # pos
 
-1. Bro why is the products.json file saving non-string variables???
-2. Trying to see all products more than once returns nothing for some reason.
-I hope you fixed it. Actually, ignore this message.
-
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.

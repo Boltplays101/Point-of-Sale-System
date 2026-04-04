@@ -4,10 +4,47 @@ from PyQt6.QtWidgets import QWidget, QVBoxLayout, QLabel, QLineEdit, QHBoxLayout
 from pos.controller import Controller
 
 #Import Exceptions
-from pos.exception.no_current_sale_exception import NoCurrentSaleException
 from pos.exception.illegal_operation_exception import IllegalOperationException
 
 class SaleLine(QWidget):
+    """
+    A window for creating and managing a single sale transaction.
+
+    This widget provides the UI for:
+    - Starting a new sale
+    - Adding sale line items (quantity + UPC)
+    - Displaying the running receipt
+    - Finishing or canceling the sale
+    - Returning to the sale menu after completion
+
+    The class interacts directly with the application's `Controller`,
+    which handles all business logic. The widget itself focuses solely
+    on user interaction, validation, and presentation.
+
+    Parameters
+    ----------
+    menu : QWidget
+        The parent menu window that opened this screen. It is shown again
+        when the user exits or completes the sale.
+
+    Attributes
+    ----------
+    menu : QWidget
+        Reference to the parent menu for navigation.
+    controller : Controller
+        The POS controller responsible for sale operations.
+    quantity_text : QLineEdit
+        Input field for the quantity of the item being added.
+    upc_text : QLineEdit
+        Input field for the product UPC.
+    recent_text : QLineEdit
+        Read‑only field showing the most recently added sale line item.
+    finish_text : QPlainTextEdit
+        Displays the running or final sale receipt.
+    cancel_btn, add_btn, finish_btn, complete_btn : QPushButton
+        Buttons controlling sale flow.
+    """
+
     def __init__(self, menu):
         super().__init__()
         self.menu = menu
@@ -96,6 +133,13 @@ class SaleLine(QWidget):
             self.initiatlization_error()
  
     def showEvent(self, event):
+        """
+        Ensures a sale is active whenever the widget becomes visible.
+
+        If no sale exists (e.g., user canceled previously), a new one
+        is automatically created. If creation fails, the user is returned
+        to the menu.
+        """
         super().showEvent(event)
         try:
             if self.controller.current_sale is None:
@@ -105,6 +149,11 @@ class SaleLine(QWidget):
             self.initiatlization_error()
 
     def reset_fields(self):
+        """
+        Resets all input fields and re-enables the UI for a fresh sale.
+
+        Called when the widget is shown or after a sale is completed.
+        """
         self.quantity_text.setEnabled(True)
         self.upc_text.setEnabled(True)
         self.recent_text.setEnabled(True)
@@ -119,6 +168,12 @@ class SaleLine(QWidget):
         self.finish_text.clear()
 
     def cancel_clicked(self):
+        """
+        Cancels the current sale and returns to the sale menu.
+
+        If cancellation fails (which should not normally happen),
+        a warning is shown.
+        """
         try:
             self.controller.cancel_current_sale()
         except:
@@ -127,6 +182,15 @@ class SaleLine(QWidget):
         self.menu.show()
         
     def add_clicked(self):
+        """
+        Adds a new sale line item using the entered quantity and UPC.
+
+        Updates:
+        - Running receipt
+        - Most recent item display
+
+        If the controller rejects the input, an error message is shown.
+        """
         try:
             self.controller.add_new_sale_line_item(float(self.quantity_text.text()), str(self.upc_text.text()))
             self.finish_text.setPlainText(self.controller.print_sale_receipt())
@@ -141,6 +205,13 @@ class SaleLine(QWidget):
         self.upc_text.setFocus()
         
     def finish_clicked(self):
+        """
+        Finalizes the sale and displays the completed receipt.
+
+        After finishing:
+        - All input fields are disabled
+        - Only the 'Back to Sale Menu' button remains enabled
+        """
         try:
             final_sale = self.controller.finish_current_sale()
             self.finish_text.setPlainText(final_sale.get_sale_receipt())
@@ -156,10 +227,18 @@ class SaleLine(QWidget):
         self.complete_btn.setEnabled(True)
         
     def complete_clicked(self):
+        """
+        Returns the user to the sale menu after a completed sale.
+        """
         self.close()
         self.menu.show()
         
     def initiatlization_error(self):
+        """
+        Displays an error when a new sale cannot be created.
+
+        The user is returned to the sale menu immediately.
+        """
         QMessageBox.warning(self, "Initialization Error!", "There was an error creating a new sale. Exiting...")
         self.close()
         self.menu.show()

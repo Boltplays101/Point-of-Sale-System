@@ -1,10 +1,33 @@
 import sys
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QStandardItemModel, QStandardItem
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  
-                             QMessageBox, QMenu, QHBoxLayout, QTableView, QHeaderView)
+from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QTableView, QHeaderView)
 
 class ListSales(QWidget):
+    """
+    A window that displays a table of all recorded sales.
+
+    This widget retrieves sales data from the application's controller,
+    formats it into a QStandardItemModel, and presents it inside a QTableView.
+    The window is read‑only and provides a simple "Close" button to return
+    to the previous menu.
+
+    Parameters
+    ----------
+    menu : QWidget
+        The parent menu window that opened this screen. It is shown again
+        when the user closes the ListSales window.
+
+    Attributes
+    ----------
+    menu : QWidget
+        Reference to the parent menu for navigation.
+    controller : Controller
+        The main application controller used to fetch sales data.
+    table : QTableView
+        The table widget used to display the sales list.
+    """
+
     def __init__(self, menu):
         super().__init__()
         self.menu = menu
@@ -52,5 +75,10 @@ class ListSales(QWidget):
         self.setLayout(layout)
 
     def cancel_button_clicked(self):
+        """
+        Handles the Close button click.
+
+        Closes the current window and returns the user to the parent menu.
+        """
         self.close()
         self.menu.show()

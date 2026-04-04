@@ -1,11 +1,46 @@
 import sys
 from PyQt6.QtCore import Qt, QAbstractTableModel
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton, QLabel, QLineEdit,  
-                             QMessageBox, QMenu, QHBoxLayout, QListWidget, QPlainTextEdit)
+                             QMessageBox, QHBoxLayout, QPlainTextEdit)
 from pos.controller import Controller
 from pos.sale import Sale
 
 class SearchSales(QWidget):
+    """
+    A window for searching and viewing individual sales.
+
+    This widget allows the user to:
+    - Enter a sale ID
+    - Retrieve the corresponding Sale object from the controller
+    - Display sale metadata (date, total)
+    - Display the full sale receipt
+
+    The layout is divided into three vertical sections:
+    - Left: (Currently unused placeholder for a future sales table)
+    - Middle: Search controls and sale metadata
+    - Right: Receipt display
+
+    Parameters
+    ----------
+    menu : QWidget
+        The parent menu window that opened this screen.
+
+    Attributes
+    ----------
+    menu : QWidget
+        Reference to the parent menu for navigation.
+    controller : Controller
+        The POS controller used to search for sales.
+    id_text : QLineEdit
+        Input field for entering the sale ID to search.
+    date_text : QLineEdit
+        Read‑only field showing the sale date.
+    total_text : QLineEdit
+        Read‑only field showing the sale total.
+    receipt_text : QPlainTextEdit
+        Displays the full sale receipt.
+    """
+
     def __init__(self, menu):
         super().__init__()
         self.menu = menu
@@ -102,6 +137,15 @@ class SearchSales(QWidget):
         self.setLayout(layout)
         
     def buildTableArray(self) -> list[list]:
+        """
+        Builds a 2D list representing all sales for use in a table model.
+
+        Returns
+        -------
+        list[list]
+            Each row contains:
+            [sale_id, sale_date, customer_total, number_of_items]
+        """
         table_array = []
         for sale in self.controller.list_sales():
             table_array.append([sale.id, sale.date, sale.customer_total, sale.get_number_sale_line_items])
@@ -110,10 +154,24 @@ class SearchSales(QWidget):
         return table_array
     
     def return_clicked(self):
+        """
+        Returns the user to the sale menu.
+        """
         self.close()
         self.menu.show()
     
     def search_clicked(self):
+        """
+        Searches for a sale using the entered sale ID.
+
+        If found:
+        - Displays sale date
+        - Displays sale total
+        - Displays full receipt
+
+        If not found or invalid input:
+        - Shows an error message
+        """
         try:
             sale:Sale = self.controller.search_sale(int(self.id_text.text()))
         except:
@@ -129,6 +187,19 @@ class SearchSales(QWidget):
 '''-------------------------------------------------------------------------'''
 
 class SaleTable(QAbstractTableModel):
+    """
+    A simple table model for displaying sales in a QTableView.
+
+    Parameters
+    ----------
+    data : list[list]
+        A 2D list where each inner list represents a row of sale data.
+
+    Attributes
+    ----------
+    _data : list[list]
+        Internal storage of the table rows.
+    """
     def __init__(self, data):
         super().__init__()
         self._data = data

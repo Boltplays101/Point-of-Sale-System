@@ -49,7 +49,6 @@ class SearchSales(QWidget):
         
         self.setWindowTitle("Search Sales")
         self.setMinimumSize(1200,600)
-        #self.setFixedSize(1200, 900)
         
         layout = QHBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
